@@ -9,18 +9,25 @@ const more=document.querySelector('#load-more');
 const empty=document.querySelector('#empty-state');
 const dialog=document.querySelector('#detail-dialog');
 const dialogContent=document.querySelector('#dialog-content');
-let products=[],bundles=[],section='All',limit=64,returnFocus=null;
+let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFocus=null;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const productById=id=>products.find(item=>item.id===id);
 const featureOrder=['D08','P01','A05','BD05','M05','G01','DN05','A02','D02','BD03','B01','A03'];
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
+const styleFamilies={'House Classics':['House Classics'],'Vintage':['Classic Vintage'],'Retro':['Retro'],'Wildcard':['Green Ransom Note','Sunglasses','Pink Collage','Oxblood Collage','Celestial']};
+const occasionGroups={'Birthdays':['Birthday'],'Drinks & Parties':['Drinks','Party'],'Dinner & Pizza':['Dinner','Pizza'],'Game Night':['Games'],'Watch Parties':['Movies'],'Just Because':['Party','Book Club']};
+const matchesStyle=(product,style)=>style==='All'||(styleFamilies[style]||[]).includes(product.family);
+const matchesOccasion=(product,occasion)=>occasion==='All'||(occasionGroups[occasion]||[]).includes(product.occasion);
+function syncShopTiles(){document.querySelectorAll('[data-shop-occasion]').forEach(btn=>{const active=btn.dataset.shopOccasion===occasionChoice;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-shop-style]').forEach(btn=>{const active=btn.dataset.shopStyle===family.value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
+function clearSectionTabs(){section='All';document.querySelectorAll('[data-section]').forEach(btn=>{const active=btn.dataset.section==='All';btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
+function goToInvitationEdit(){document.querySelector('#shop').scrollIntoView({behavior:'smooth',block:'start'})}
 const colour=p=>p.family==='Pink Collage'?'pink':p.family==='Classic Vintage'?'blue':p.family==='Oxblood Collage'?'red':'green';
 function renderProducts(){
  const query=search.value.trim().toLowerCase();
- const filtered=products.filter(p=>(section==='All'||p.section===section)&&(family.value==='All'||p.family===family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
+ const filtered=products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
  const shown=filtered.slice(0,limit);
- grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview ${colour(p)}" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-meta"><span>${escapeHTML(p.family)}</span><span class="product-number">${p.id}</span></div><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><p class="product-description">${escapeHTML(niceName(p))}</p><p class="card-link">${p.custom?'Custom example · $25 USD':'$4.99 USD'}</p><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">${p.custom?'Customize this style':'Shop on Etsy'} ↗</a></article>`).join('');
+ grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview ${colour(p)}" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-meta"><span>${escapeHTML(p.family)}</span><span class="product-number">${p.id}</span></div><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><p class="product-description">${escapeHTML(niceName(p))}</p><p class="card-link">${p.custom?'Custom example · $25 USD':'$5 USD'}</p><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">${p.custom?'Customize this style':'Shop on Etsy'} ↗</a></article>`).join('');
  count.textContent=`${filtered.length} ${filtered.length===1?'design':'designs'}${filtered.length>limit?` · showing ${shown.length}`:''}`;
  more.hidden=filtered.length<=limit;
  empty.hidden=filtered.length!==0;
@@ -48,12 +55,14 @@ function showBundle(id){
 document.addEventListener('click',event=>{
  const product=event.target.closest('[data-product]');if(product){showProduct(product.dataset.product);return}
  const bundle=event.target.closest('[data-bundle]');if(bundle){showBundle(bundle.dataset.bundle);return}
- const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;limit=64;document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}
+ const occasionTile=event.target.closest('[data-shop-occasion]');if(occasionTile){occasionChoice=occasionTile.dataset.shopOccasion;family.value='All';search.value='';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit();return}
+ const styleTile=event.target.closest('[data-shop-style]');if(styleTile){family.value=styleTile.dataset.shopStyle;occasionChoice='All';search.value='';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit();return}
+ const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;occasionChoice='All';limit=12;syncShopTiles();document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}
 });
-search.addEventListener('input',()=>{limit=64;renderProducts()});
-family.addEventListener('change',()=>{limit=64;renderProducts()});
-more.addEventListener('click',()=>{const previous=grid.children.length;limit+=12;renderProducts();grid.children[previous]?.querySelector('button')?.focus({preventScroll:true})});
-document.querySelector('#reset-filters').addEventListener('click',()=>{search.value='';family.value='All';document.querySelector('[data-section="All"]').click();search.focus()});
+search.addEventListener('input',()=>{limit=12;renderProducts()});
+family.addEventListener('change',()=>{limit=12;syncShopTiles();renderProducts()});
+more.addEventListener('click',()=>{const previous=grid.children.length;limit=products.length;renderProducts();grid.children[previous]?.querySelector('button')?.focus({preventScroll:true})});
+document.querySelector('#reset-filters').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';syncShopTiles();document.querySelector('[data-section="All"]').click();search.focus()});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
 dialog.addEventListener('close',()=>{document.body.style.overflow='';returnFocus?.focus({preventScroll:true})});
@@ -63,6 +72,6 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menuButton.
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){menuButton.click();menuButton.focus()}});
 fetch('catalog.json').then(response=>{if(!response.ok)throw new Error('Catalogue unavailable');return response.json()}).then(data=>{
  products=data.products.sort((a,b)=>{const ai=featureOrder.indexOf(a.id),bi=featureOrder.indexOf(b.id);return (ai<0?100:ai)-(bi<0?100:bi)});bundles=data.bundles;
- const families=[...new Set(products.map(p=>p.family))].sort();family.innerHTML='<option value="All">All styles</option>'+families.map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
+ family.innerHTML='<option value="All">All styles</option>'+Object.keys(styleFamilies).map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
  renderProducts();renderBundles();
 }).catch(()=>{count.textContent='The catalogue could not load.';grid.innerHTML=`<p>Please refresh to try again, or <a href="${ETSY}">explore the invitations on Etsy</a>.</p>`;more.hidden=true});

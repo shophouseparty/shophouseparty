@@ -7,7 +7,7 @@
       "family": "House Classics",
       "name": "Disco-head birthday girl",
       "title": "Birthday at ours.",
-      "image": "assets/BD01.jpeg",
+      "image": "assets/bd01.jpeg",
       "dimensions": [
         1440,
         1920
@@ -25,7 +25,7 @@
       "family": "Green Ransom Note",
       "name": "Forest Birthday Collage",
       "title": "Birthday at ours.",
-      "image": "assets/BD02.jpeg",
+      "image": "assets/bd02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -43,7 +43,7 @@
       "family": "Retro",
       "name": "Retro Giant Cake",
       "title": "Birthday at ours.",
-      "image": "assets/BD03.jpeg",
+      "image": "assets/bd03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -61,7 +61,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Cake and Disco",
       "title": "Birthday at ours.",
-      "image": "assets/BD04.jpeg",
+      "image": "assets/bd04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -79,7 +79,7 @@
       "family": "Pink Collage",
       "name": "Pink Cake Collage",
       "title": "Birthday at ours.",
-      "image": "assets/BD05.jpeg",
+      "image": "assets/bd05.jpeg",
       "dimensions": [
         1080,
         1920
@@ -97,7 +97,7 @@
       "family": "Green Ransom Note",
       "name": "Vintage Book Collage",
       "title": "Book Club at ours.",
-      "image": "assets/B01.jpeg",
+      "image": "assets/b01.jpeg",
       "dimensions": [
         1080,
         1920
@@ -115,7 +115,7 @@
       "family": "House Classics",
       "name": "Vintage Dinner Theatre",
       "title": "Dinner at ours.",
-      "image": "assets/DN01.jpeg",
+      "image": "assets/dn01.jpeg",
       "dimensions": [
         1080,
         1920
@@ -133,7 +133,7 @@
       "family": "Green Ransom Note",
       "name": "Forest Dinner Collage",
       "title": "Dinner at ours.",
-      "image": "assets/DN02.jpeg",
+      "image": "assets/dn02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -151,7 +151,7 @@
       "family": "Retro",
       "name": "Retro Silver Cloche",
       "title": "Dinner at ours.",
-      "image": "assets/DN03.jpeg",
+      "image": "assets/dn03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -169,7 +169,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Supper",
       "title": "Dinner at ours.",
-      "image": "assets/DN04.jpeg",
+      "image": "assets/dn04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -187,7 +187,7 @@
       "family": "Pink Collage",
       "name": "Pink Supper Collage",
       "title": "Dinner at ours.",
-      "image": "assets/DN05.jpeg",
+      "image": "assets/dn05.jpeg",
       "dimensions": [
         1080,
         1920
@@ -205,7 +205,7 @@
       "family": "Sunglasses",
       "name": "Cocktail Eyes Orange",
       "title": "Drinks at ours.",
-      "image": "assets/D02.jpeg",
+      "image": "assets/d02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -223,7 +223,7 @@
       "family": "Sunglasses",
       "name": "Cocktail Eyes Lime",
       "title": "Drinks at ours.",
-      "image": "assets/D03.jpeg",
+      "image": "assets/d03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -241,7 +241,7 @@
       "family": "House Classics",
       "name": "Martini and Coupe",
       "title": "Drinks at ours.",
-      "image": "assets/D04.jpeg",
+      "image": "assets/d04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -259,7 +259,7 @@
       "family": "Oxblood Collage",
       "name": "Oxblood Cocktail Collage",
       "title": "Drinks at ours.",
-      "image": "assets/D05.jpeg",
+      "image": "assets/d05.jpeg",
       "dimensions": [
         1080,
         1920
@@ -277,7 +277,7 @@
       "family": "Celestial",
       "name": "Midnight Cocktail Collage",
       "title": "Drinks at ours.",
-      "image": "assets/D06.jpeg",
+      "image": "assets/d06.jpeg",
       "dimensions": [
         1080,
         1920
@@ -295,7 +295,7 @@
       "family": "Green Ransom Note",
       "name": "Forest Cocktail Collage",
       "title": "Drinks at ours.",
-      "image": "assets/D07.jpeg",
+      "image": "assets/d07.jpeg",
       "dimensions": [
         1080,
         1920
@@ -313,7 +313,7 @@
       "family": "Pink Collage",
       "name": "Pink cocktail collage",
       "title": "Drinks at ours.",
-      "image": "assets/D08.jpeg",
+      "image": "assets/d08.jpeg",
       "dimensions": [
         1080,
         1920
@@ -331,7 +331,7 @@
       "family": "Retro",
       "name": "Retro Cocktail Divers",
       "title": "Drinks at ours.",
-      "image": "assets/D09.jpeg",
+      "image": "assets/d09.jpeg",
       "dimensions": [
         1080,
         1920
@@ -349,7 +349,7 @@
       "family": "Retro",
       "name": "Retro Coupe Dancers",
       "title": "Drinks at ours.",
-      "image": "assets/D10.jpeg",
+      "image": "assets/d10.jpeg",
       "dimensions": [
         1080,
         1920
@@ -367,7 +367,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Cocktail Dancers",
       "title": "Drinks at ours.",
-      "image": "assets/D11.jpeg",
+      "image": "assets/d11.jpeg",
       "dimensions": [
         1080,
         1920
@@ -385,7 +385,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Disco Coupe",
       "title": "Drinks at ours.",
-      "image": "assets/D12.jpeg",
+      "image": "assets/d12.jpeg",
       "dimensions": [
         1080,
         1920
@@ -403,7 +403,7 @@
       "family": "Classic Vintage",
       "name": "Champagne Tower",
       "title": "Drinks at ours.",
-      "image": "assets/D13.jpeg",
+      "image": "assets/d13.jpeg",
       "dimensions": [
         1080,
         1920
@@ -421,7 +421,7 @@
       "family": "House Classics",
       "name": "Queen of Hearts",
       "title": "Games at ours.",
-      "image": "assets/G01.jpeg",
+      "image": "assets/g01.jpeg",
       "dimensions": [
         1440,
         1920
@@ -439,7 +439,7 @@
       "family": "Sunglasses",
       "name": "Playing Card Eyes",
       "title": "Games at ours.",
-      "image": "assets/G02.jpeg",
+      "image": "assets/g02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -457,7 +457,7 @@
       "family": "Green Ransom Note",
       "name": "Forest Games Collage",
       "title": "Games at ours.",
-      "image": "assets/G03.jpeg",
+      "image": "assets/g03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -475,7 +475,7 @@
       "family": "Oxblood Collage",
       "name": "Oxblood Game Collage",
       "title": "Games at ours.",
-      "image": "assets/G04.jpeg",
+      "image": "assets/g04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -493,7 +493,7 @@
       "family": "Retro",
       "name": "Retro Giant Game Pieces",
       "title": "Games at ours.",
-      "image": "assets/G05.jpeg",
+      "image": "assets/g05.jpeg",
       "dimensions": [
         1080,
         1920
@@ -511,7 +511,7 @@
       "family": "Retro",
       "name": "Retro Domino Dancers",
       "title": "Games at ours.",
-      "image": "assets/G06.jpeg",
+      "image": "assets/g06.jpeg",
       "dimensions": [
         1080,
         1920
@@ -529,7 +529,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Winning Hand",
       "title": "Games at ours.",
-      "image": "assets/G07.jpeg",
+      "image": "assets/g07.jpeg",
       "dimensions": [
         1080,
         1920
@@ -547,7 +547,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Disco Dice",
       "title": "Games at ours.",
-      "image": "assets/G08.jpeg",
+      "image": "assets/g08.jpeg",
       "dimensions": [
         1080,
         1920
@@ -565,7 +565,7 @@
       "family": "Sunglasses",
       "name": "Popcorn Eyes",
       "title": "Movies at ours.",
-      "image": "assets/M01.jpeg",
+      "image": "assets/m01.jpeg",
       "dimensions": [
         1080,
         1920
@@ -583,7 +583,7 @@
       "family": "House Classics",
       "name": "Vintage Velvet Cinema",
       "title": "Movies at ours.",
-      "image": "assets/M02.jpeg",
+      "image": "assets/m02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -601,7 +601,7 @@
       "family": "Green Ransom Note",
       "name": "Forest Movie Collage",
       "title": "Movies at ours.",
-      "image": "assets/M03.jpeg",
+      "image": "assets/m03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -619,7 +619,7 @@
       "family": "Celestial",
       "name": "Midnight Movie Collage",
       "title": "Movies at ours.",
-      "image": "assets/M04.jpeg",
+      "image": "assets/m04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -637,7 +637,7 @@
       "family": "Retro",
       "name": "Retro popcorn balcony",
       "title": "Movies at ours.",
-      "image": "assets/M05.jpeg",
+      "image": "assets/m05.jpeg",
       "dimensions": [
         1440,
         1920
@@ -655,7 +655,7 @@
       "family": "Retro",
       "name": "Retro Screening Room",
       "title": "Movies at ours.",
-      "image": "assets/M06.jpeg",
+      "image": "assets/m06.jpeg",
       "dimensions": [
         1080,
         1920
@@ -673,7 +673,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Popcorn",
       "title": "Movies at ours.",
-      "image": "assets/M07.jpeg",
+      "image": "assets/m07.jpeg",
       "dimensions": [
         1080,
         1920
@@ -691,7 +691,7 @@
       "family": "Classic Vintage",
       "name": "Retro 3D Movie Star",
       "title": "Movies at ours.",
-      "image": "assets/M08.jpeg",
+      "image": "assets/m08.jpeg",
       "dimensions": [
         1080,
         1920
@@ -709,7 +709,7 @@
       "family": "Sunglasses",
       "name": "Disco Glasses Portrait",
       "title": "Party at ours.",
-      "image": "assets/A01.jpeg",
+      "image": "assets/a01.jpeg",
       "dimensions": [
         1080,
         1920
@@ -727,7 +727,7 @@
       "family": "Green Ransom Note",
       "name": "Forest party collage",
       "title": "Party at ours.",
-      "image": "assets/A02.jpeg",
+      "image": "assets/a02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -745,7 +745,7 @@
       "family": "Retro",
       "name": "Retro Vinyl Dancers",
       "title": "Party at ours.",
-      "image": "assets/A03.jpeg",
+      "image": "assets/a03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -763,7 +763,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Disco Toast",
       "title": "Party at ours.",
-      "image": "assets/A04.jpeg",
+      "image": "assets/a04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -781,7 +781,7 @@
       "family": "Pink Collage",
       "name": "Pink Disco Collage",
       "title": "Party at ours.",
-      "image": "assets/A05.jpeg",
+      "image": "assets/a05.jpeg",
       "dimensions": [
         1080,
         1920
@@ -799,7 +799,7 @@
       "family": "Sunglasses",
       "name": "Pizza-lens portrait",
       "title": "Pizza at ours.",
-      "image": "assets/P01.jpeg",
+      "image": "assets/p01.jpeg",
       "dimensions": [
         1440,
         1920
@@ -817,7 +817,7 @@
       "family": "House Classics",
       "name": "Giant Pizza Dancers",
       "title": "Pizza at ours.",
-      "image": "assets/P02.jpeg",
+      "image": "assets/p02.jpeg",
       "dimensions": [
         1080,
         1920
@@ -835,7 +835,7 @@
       "family": "Oxblood Collage",
       "name": "Oxblood Pizza Collage",
       "title": "Pizza at ours.",
-      "image": "assets/P03.jpeg",
+      "image": "assets/p03.jpeg",
       "dimensions": [
         1080,
         1920
@@ -853,7 +853,7 @@
       "family": "Celestial",
       "name": "Midnight Pizza Collage",
       "title": "Pizza at ours.",
-      "image": "assets/P04.jpeg",
+      "image": "assets/p04.jpeg",
       "dimensions": [
         1080,
         1920
@@ -871,7 +871,7 @@
       "family": "Green Ransom Note",
       "name": "Forest Pizza Collage",
       "title": "Pizza at ours.",
-      "image": "assets/P05.jpeg",
+      "image": "assets/p05.jpeg",
       "dimensions": [
         1080,
         1920
@@ -889,7 +889,7 @@
       "family": "Retro",
       "name": "Retro Pizza Dancers",
       "title": "Pizza at ours.",
-      "image": "assets/P06.jpeg",
+      "image": "assets/p06.jpeg",
       "dimensions": [
         1080,
         1920
@@ -907,7 +907,7 @@
       "family": "Retro",
       "name": "Retro Giant Pizza",
       "title": "Pizza at ours.",
-      "image": "assets/P07.jpeg",
+      "image": "assets/p07.jpeg",
       "dimensions": [
         1080,
         1920
@@ -925,7 +925,7 @@
       "family": "Classic Vintage",
       "name": "Vintage Pizza Box",
       "title": "Pizza at ours.",
-      "image": "assets/P08.jpeg",
+      "image": "assets/p08.jpeg",
       "dimensions": [
         1080,
         1920
@@ -943,7 +943,7 @@
       "family": "House Classics",
       "name": "Queen of Hearts",
       "title": "Games at ours.",
-      "image": "assets/G01-custom.webp",
+      "image": "assets/g01-custom.webp",
       "dimensions": [
         1440,
         1920
@@ -962,7 +962,7 @@
       "family": "Sunglasses",
       "name": "Popcorn Eyes",
       "title": "Movies at ours.",
-      "image": "assets/M01-custom.webp",
+      "image": "assets/m01-custom.webp",
       "dimensions": [
         1080,
         1920
@@ -981,7 +981,7 @@
       "family": "Pink Collage",
       "name": "Pink cocktail collage",
       "title": "Drinks at ours.",
-      "image": "assets/D08-custom.webp",
+      "image": "assets/d08-custom.webp",
       "dimensions": [
         1080,
         1920
@@ -1000,7 +1000,7 @@
       "family": "Green Ransom Note",
       "name": "Vintage Book Collage",
       "title": "Book Club at ours.",
-      "image": "assets/B01-custom.webp",
+      "image": "assets/b01-custom.webp",
       "dimensions": [
         1080,
         1920
