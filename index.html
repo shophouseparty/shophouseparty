@@ -20,7 +20,7 @@
 <a aria-label="HOUSEPARTY home" class="wordmark" href="#home"><picture><source media="(max-width:700px)" srcset="assets/logo-mobile.png"/><img alt="HOUSEPARTY" src="assets/logo.png"/></picture></a>
 <button aria-controls="main-nav" aria-expanded="false" class="menu-toggle" type="button">Menu <span aria-hidden="true">+</span></button>
 <nav aria-label="Main navigation" id="main-nav">
-<a href="#occasions">Occasions</a><a href="#shop">The invites · $5</a><a href="#collections">The collections</a><a href="#custom">Make it yours</a><a href="#how-it-works">How it works</a>
+<a href="#occasions">Shop by Occasion</a><a href="#shop">Ready to Send</a><a href="#collections">Shop by Style</a><a href="#custom">Make it yours</a><a href="#how-it-works">How it works</a>
 <a class="nav-etsy" href="https://www.etsy.com/shop/ShopHouseparty" rel="noopener" target="_blank">Shop on Etsy <span aria-hidden="true"><svg aria-hidden="true" class="arrow-icon" fill="none" viewbox="0 0 20 20"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"></path></svg></span><span class="sr-only"> (opens in a new tab)</span></a>
 </nav>
 </header>
@@ -43,7 +43,7 @@
 </div>
 <a class="hero-scroll" href="#shop">Send something worth sending. <span aria-hidden="true">↓</span></a>
 </section>
-<div aria-label="Invitations for birthdays, dinner, drinks, games and just because" class="occasion-ribbon"><span>Birthdays</span><b aria-hidden="true">✳</b><span>Dinner</span><b aria-hidden="true">✳</b><span>Drinks</span><b aria-hidden="true">✳</b><span>Games</span><b aria-hidden="true">✳</b><span>Just because</span></div>
+<nav aria-label="Quick shop by occasion" class="occasion-ribbon"><button type="button" data-shop-occasion="Birthdays">Birthdays</button><b aria-hidden="true">✳</b><button type="button" data-shop-occasion="Dinner & Pizza">Dinner</button><b aria-hidden="true">✳</b><button type="button" data-shop-occasion="Drinks & Parties">Drinks</button><b aria-hidden="true">✳</b><button type="button" data-shop-occasion="Game Night">Games</button><b aria-hidden="true">✳</b><button type="button" data-shop-occasion="Just Because">Just because</button></nav>
 <section class="occasions-section section-wrap" id="occasions" aria-labelledby="occasions-title">
 <div class="section-heading"><div><p class="eyebrow">What are we celebrating?</p><h2 id="occasions-title">Shop by <em>occasion.</em></h2></div><p>The dinner. The birthday. The just-because. Start with your plans and find the perfect invite.</p></div>
 <div class="occasion-grid"><button type="button" class="occasion-tile pink" data-shop-occasion="Birthdays" aria-pressed="false"><span class="occasion-tile-art"><img src="assets/bd05.jpeg" alt="Pink birthday collage invitation" loading="lazy" width="326" height="580"></span><span class="occasion-tile-text">Birthdays <span aria-hidden="true">↗</span></span></button>
@@ -55,6 +55,7 @@
 </section>
 <section aria-labelledby="shop-title" class="shop-section section-wrap" id="shop">
 <div class="section-heading"><div><p class="eyebrow">Ready to send · $5</p><h2 id="shop-title">Find your next<br/><em>good excuse.</em></h2></div><p>Pizza on a Tuesday. A birthday worth a toast. <br/>Pick the night. We’ve got the invite.</p></div>
+<div class="current-shop-filter" id="current-shop-filter" hidden><span id="current-shop-filter-text"></span><button type="button" id="clear-current-filter">Show all invitations ×</button></div>
 <div aria-label="Filter invitations by shop section" class="section-tabs" role="group">
 <button aria-pressed="true" class="active" data-section="All" type="button">All invitations</button>
 <button aria-pressed="false" data-section="Birthdays" type="button">Birthdays</button>
@@ -73,7 +74,7 @@
 <p class="availability-note">Explore our prepared design catalogue here. Visit Etsy for the designs currently available, pricing and purchases.</p>
 </section>
 <section class="styles-section section-wrap" id="collections" aria-labelledby="styles-title">
-<div class="section-heading"><div><p class="eyebrow">Know your aesthetic?</p><h2 id="styles-title">Shop by <em>style.</em></h2></div><p>From classics to wildcard energy. The look is half the fun.</p></div>
+<div class="section-heading"><div><p class="eyebrow">Elevate the group chat.</p><h2 id="styles-title">Shop your <em>style.</em></h2></div><p>From classics to wildcard energy. The look is half the fun.</p></div>
 <div class="style-grid"><button type="button" class="style-tile cream" data-shop-style="House Classics" aria-pressed="false"><span class="style-tile-art"><img src="assets/bd01.jpeg" alt="Disco birthday invitation" loading="lazy" width="326" height="580"></span><span class="style-tile-label">House Classics <span aria-hidden="true">↗</span></span></button>
 <button type="button" class="style-tile green" data-shop-style="Vintage" aria-pressed="false"><span class="style-tile-art"><img src="assets/b01.jpeg" alt="Vintage book club invitation" loading="lazy" width="326" height="580"></span><span class="style-tile-label">Vintage <span aria-hidden="true">↗</span></span></button>
 <button type="button" class="style-tile blue" data-shop-style="Retro" aria-pressed="false"><span class="style-tile-art"><img src="assets/bd03.jpeg" alt="Retro birthday cake invitation" loading="lazy" width="326" height="580"></span><span class="style-tile-label">Retro <span aria-hidden="true">↗</span></span></button>

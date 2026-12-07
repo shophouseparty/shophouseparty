@@ -7,6 +7,8 @@ const family=document.querySelector('#family');
 const count=document.querySelector('#result-count');
 const more=document.querySelector('#load-more');
 const empty=document.querySelector('#empty-state');
+const currentShopFilter=document.querySelector('#current-shop-filter');
+const currentShopFilterText=document.querySelector('#current-shop-filter-text');
 const dialog=document.querySelector('#detail-dialog');
 const dialogContent=document.querySelector('#dialog-content');
 let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFocus=null;
@@ -26,6 +28,9 @@ const colour=p=>p.family==='Pink Collage'?'pink':p.family==='Classic Vintage'?'b
 function renderProducts(){
  const query=search.value.trim().toLowerCase();
  const filtered=products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
+ const filterNames=[occasionChoice!=='All'?occasionChoice:null,family.value!=='All'?family.value:null,section!=='All'?section:null].filter(Boolean);
+ currentShopFilter.hidden=filterNames.length===0;
+ currentShopFilterText.textContent=filterNames.length?'Showing '+filterNames.join(' · '):'';
  const shown=filtered.slice(0,limit);
  grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview ${colour(p)}" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-meta"><span>${escapeHTML(p.family)}</span><span class="product-number">${p.id}</span></div><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><p class="product-description">${escapeHTML(niceName(p))}</p><p class="card-link">${p.custom?'Custom example · $25 USD':'$5 USD'}</p><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">${p.custom?'Customize this style':'Shop on Etsy'} ↗</a></article>`).join('');
  count.textContent=`${filtered.length} ${filtered.length===1?'design':'designs'}${filtered.length>limit?` · showing ${shown.length}`:''}`;
@@ -62,6 +67,7 @@ document.addEventListener('click',event=>{
 search.addEventListener('input',()=>{limit=12;renderProducts()});
 family.addEventListener('change',()=>{limit=12;syncShopTiles();renderProducts()});
 more.addEventListener('click',()=>{const previous=grid.children.length;limit=products.length;renderProducts();grid.children[previous]?.querySelector('button')?.focus({preventScroll:true})});
+document.querySelector('#clear-current-filter').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit()});
 document.querySelector('#reset-filters').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';syncShopTiles();document.querySelector('[data-section="All"]').click();search.focus()});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
