@@ -30,6 +30,22 @@ button:disabled{opacity:.55;cursor:not-allowed}
 <button type="button" id="upload">Securely upload approved A01 file</button>
 <p id="status" role="status" aria-live="polite">Checking private storage…</p>
 </div>
+<div class="panel">
+<p class="eyebrow">Creative Studio · exact original artwork</p>
+<p>These two images are the locked Concept 03 preview assets, separate from the paid 3:4 buyer download.</p>
+<label for="logo"><strong>Official disco-ball/telephone wordmark PNG</strong></label>
+<input id="logo" type="file" accept="image/png,.png">
+<label for="master"><strong>Approved A01 9:16 original invitation PNG</strong></label>
+<input id="master" type="file" accept="image/png,.png">
+<button type="button" id="upload-design">Verify and upload both preview images</button>
+<p id="design-status" role="status" aria-live="polite"></p>
+</div>
+<div class="panel">
+<p class="eyebrow">End-to-end engineering QA</p>
+<p>Runs the Stripe A01 paid checkout verification and retrieves the actual private file internally. The customer image and session ID are never returned to this page.</p>
+<button type="button" id="run-test">Run A01 payment + protected-download test</button>
+<p id="test-status" role="status" aria-live="polite"></p>
+</div>
 <p><small>Restricted to the authenticated Netlify team owner on Deploy Previews. Files remain in private storage, not the public website asset directory. No customer download is enabled on this page.</small></p>
 </main>
 <script>
@@ -57,4 +73,31 @@ btn.addEventListener('click',async()=>{
  btn.disabled=false;
 });
 check();
+document.querySelector('#upload-design').addEventListener('click',async()=>{
+ const button=document.querySelector('#upload-design'),status=document.querySelector('#design-status');
+ const types=[
+  {type:'logo',node:document.querySelector('#logo'),name:'Houseparty disco ball telephone wordmark.png',size:555089},
+  {type:'master',node:document.querySelector('#master'),name:'HOUSEPARTY_A01-Party_D03_Layout_v002_APPROVED.png',size:2626907}
+ ];
+ if(types.some(t=>!t.node.files?.[0])){status.textContent='Choose both exact original Creative Studio PNGs.';return;}
+ if(types.some(t=>t.node.files[0].size!==t.size)){status.textContent='An image does not match its approved file size.';return;}
+ button.disabled=true;status.textContent='Checking approved artwork hashes and storing securely…';
+ try{
+  for(const t of types){
+   const res=await fetch('/.netlify/functions/a01-design-asset?type='+t.type,{method:'POST',headers:{'Content-Type':'image/png'},body:t.node.files[0],cache:'no-store',credentials:'same-origin'});
+   const body=await res.json();
+   if(!res.ok||!body.ready)throw Error(body.error||'File verification failed');
+  }
+  status.textContent='Both official Concept 03 assets securely stored and SHA-256 verified.';
+ }catch(err){status.textContent=err.message||'Upload failed';button.disabled=false;}
+});
+document.querySelector('#run-test').addEventListener('click',async()=>{
+ const b=document.querySelector('#run-test'),s=document.querySelector('#test-status');
+ b.disabled=true;s.textContent='Running paid checkout, private PNG, and forged-session checks…';
+ try{const r=await fetch('/.netlify/functions/a01-smoke-test',{method:'POST',credentials:'same-origin',cache:'no-store'});
+  const d=await r.json();
+  s.textContent=d.passed?'PASS — '+d.message:'NOT YET PASSED — '+(d.message||d.error||'Unknown error');
+ }catch(e){s.textContent='Could not run the test. Please share the message with Website Studio.';}
+ b.disabled=false;
+});
 </script></body></html>
