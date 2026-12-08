@@ -30,12 +30,13 @@ const colour=p=>p.family==='Pink Collage'?'pink':p.family==='Classic Vintage'?'b
 function renderProducts(){
  const query=search.value.trim().toLowerCase();
  const filtered=products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
- const names=[occasionChoice!=='All'?occasionChoice:null,family.value!=='All'?family.value:null,section!=='All'?section:null].filter(Boolean);
+ const searchTerm=search.value.trim();
+ const names=[occasionChoice!=='All'?'Occasion: '+occasionChoice:null,section!=='All'?'Category: '+section:null,family.value!=='All'?'Collection: '+family.value:null,searchTerm?'Search: “'+searchTerm+'”':null].filter(Boolean);
  currentShopFilter.hidden=names.length===0;
- currentShopFilterText.textContent=names.length?'Showing '+names.join(' · '):'';
+ currentShopFilterText.textContent=names.length?'Filtered by '+names.join(' · '):'';
  const shown=filtered.slice(0,limit);
  grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-info"><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><div class="product-purchase"><span class="product-price">$5</span><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">Shop on Etsy</a></div></div></article>`).join('');
- count.textContent=`${filtered.length} ${filtered.length===1?'design':'designs'}${filtered.length>limit?` · showing ${shown.length}`:''}`;
+ count.textContent=`Showing ${shown.length} of ${filtered.length} ${filtered.length===1?'invitation':'invitations'}${names.length?' matching your filters':''}`;
  more.hidden=filtered.length<=limit;
  if(!more.hidden)more.innerHTML='Show more invitations <span aria-hidden="true">↓</span>';
  empty.hidden=filtered.length!==0;

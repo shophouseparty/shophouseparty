@@ -219,3 +219,12 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
   margin: 0;
   text-align: left;
 }
+
+/* Preview-only UX clarity: retain the Collection label on narrow screens. */
+@media(max-width:760px){
+  #shop .style-field{min-width:0;max-width:100%;gap:8px}
+  #shop .style-field>span{display:inline;white-space:nowrap;font-size:12px}
+  #shop .style-field select{min-width:0;max-width:min(170px,55vw)}
+  #shop .current-shop-filter{align-items:flex-start;gap:9px 14px}
+  #shop #current-shop-filter-text{min-width:0;overflow-wrap:anywhere}
+}
