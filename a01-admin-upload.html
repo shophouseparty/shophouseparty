@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>A01 private file setup | HOUSEPARTY</title>
+<style>
+:root{color-scheme:light;--cream:#F7F1E8;--ink:#222721;--green:#213E31;--line:#CFC8BC}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+main{max-width:680px;padding:30px 24px 90px;margin:6vh auto}
+.brand{letter-spacing:.15em;font-size:13px;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:22px}
+h1{font-family:Georgia,serif;font-size:clamp(40px,8vw,65px);font-weight:400;letter-spacing:-.04em;line-height:1.02;margin:48px 0 18px}
+p{font-size:16px;line-height:1.55}.eyebrow{font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.panel{border:1px solid var(--line);padding:24px;margin-top:28px;background:#FFF9F0}
+.filename{overflow-wrap:anywhere;font-size:12px;line-height:1.6}
+input[type=file]{display:block;max-width:100%;padding:14px 0}
+button{width:100%;min-height:58px;background:var(--green);color:#FFF9F0;border:0;padding:15px 18px;font:600 16px Arial,sans-serif;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+#status{min-height:40px;margin:20px 0;font-weight:600}small{color:#555}
+</style></head><body><main>
+<div class="brand">HOUSEPARTY · WEBSITE STUDIO</div>
+<p class="eyebrow">Private preview · A01 digital fulfillment</p>
+<h1>One file.<br><em>Ready to send.</em></h1>
+<p>This one-time setup securely stores the already-approved group-chat invitation. It doesn't change the public website, artwork, or live checkout.</p>
+<div class="panel">
+<p class="eyebrow">Approved file only</p>
+<p class="filename">HOUSEPARTY_DQ_A01-Party_D03_v002_APPROVED_GROUP_CHAT_1080x1440_v001.png</p>
+<p><small>1080 × 1440 PNG · 2,020,078 bytes · verified against Creative Studio's SHA-256 checksum</small></p>
+<label for="file"><strong>Choose the PNG from Creative Studio's approved ZIP</strong></label>
+<input id="file" type="file" accept=".png,image/png">
+<button type="button" id="upload">Securely upload approved A01 file</button>
+<p id="status" role="status" aria-live="polite">Checking private storage…</p>
+</div>
+<p><small>Restricted to the authenticated Netlify team owner on Deploy Previews. Files remain in private storage, not the public website asset directory. No customer download is enabled on this page.</small></p>
+</main>
+<script>
+const endpoint='/.netlify/functions/a01-admin-upload';
+const status=document.querySelector('#status'),btn=document.querySelector('#upload'),file=document.querySelector('#file');
+const report=(s)=>{status.textContent=s;};
+async function check() {
+ try{const r=await fetch(endpoint,{credentials:'same-origin',cache:'no-store'});
+  const data=await r.json();
+  report(data.message||(r.ok?'Ready':'Unable to check storage.'));
+  if(data.ready){btn.disabled=true;btn.textContent='Approved A01 file securely stored';}
+ }catch(e){report('Could not reach the private storage service.');}
+}
+btn.addEventListener('click',async()=>{
+ const f=file.files?.[0];
+ if(!f){report('Please choose the approved PNG file first.');return;}
+ if(f.name!=='HOUSEPARTY_DQ_A01-Party_D03_v002_APPROVED_GROUP_CHAT_1080x1440_v001.png'){report('Filename does not match the approved delivery export.');return;}
+ if(f.size!==2020078){report('File size does not match the approved export.');return;}
+ btn.disabled=true;report('Validating and securely storing your file…');
+ try{const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'image/png'},body:f,credentials:'same-origin',cache:'no-store'});
+  const data=await r.json();
+  report(data.message||'Upload failed.');
+  if(data.ready){btn.textContent='Approved A01 file securely stored';return;}
+ }catch(e){report('Upload could not be completed. Please retry.');}
+ btn.disabled=false;
+});
+check();
+</script></body></html>
