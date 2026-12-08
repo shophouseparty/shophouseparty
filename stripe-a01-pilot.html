@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Party at Ours | Stripe Sandbox Pilot | HOUSEPARTY</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.a01-wrap{max-width:1020px;margin:8vh auto 5vh;padding:24px}.a01-header{text-align:center;margin-bottom:32px}
+.a01-header h1{font-family:Georgia,serif;font-size:clamp(38px,6vw,70px);line-height:1.05;margin:10px 0}.a01-header em{font-weight:400}
+.a01-columns{display:grid;grid-template-columns:minmax(240px,420px) 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.a01-art{width:100%;height:auto;display:block;box-shadow:0 14px 40px rgba(32,22,20,.14)}
+.a01-copy h2{font-family:Georgia,serif;font-size:clamp(30px,4vw,48px);line-height:1.12}.a01-copy p{line-height:1.6}
+.a01-buy{display:inline-block;padding:16px 26px;cursor:pointer;border:0;background:#201d1b;color:#fff;font:inherit;font-weight:600}
+.a01-buy:disabled{opacity:.55;cursor:wait}.a01-note{font-size:13px;opacity:.8}.a01-status{min-height:1.5em;margin-top:16px}
+@media(max-width:700px){.a01-wrap{margin-top:30px}.a01-columns{grid-template-columns:1fr}.a01-art{max-width:370px;margin:auto}.a01-copy{text-align:center}}
+</style></head><body>
+<main class="a01-wrap">
+<div class="a01-header"><p class="eyebrow">HOUSEPARTY · PRIVATE SANDBOX PILOT</p><h1>Same friends.<br><em>Better invites.</em></h1></div>
+<div class="a01-columns"><div><img class="a01-art" src="/assets/a01.jpeg" alt="Approved Party at Ours — Disco Queen invitation artwork"></div>
+<section class="a01-copy" aria-label="Party at Ours A01 test checkout"><p class="eyebrow">Ready to send · Disco Queen</p>
+<h2>Party at Ours</h2><p>A good excuse to come over. A finished digital invitation, ready to drop in the group chat. Add the when and where in your message.</p>
+<p><strong>$5.00 USD</strong> · One-time · Digital artwork</p>
+<button id="a01-buy" class="a01-buy" type="button">Test checkout with Stripe</button>
+<p class="a01-status" id="a01-status" role="status" aria-live="polite"></p>
+<p class="a01-note">Sandbox only. Use Stripe's test payment details. No actual charge. Digital delivery is not yet enabled in this pilot.</p>
+<p><a href="/#shop">Back to all invitations</a></p>
+</section></div></main>
+<script>
+document.getElementById('a01-buy').addEventListener('click',async()=>{
+ const button=document.getElementById('a01-buy'), status=document.getElementById('a01-status');
+ button.disabled=true;status.textContent='Opening secure test checkout…';
+ try{
+  const response=await fetch('/.netlify/functions/a01-checkout',{method:'POST'});
+  const data=await response.json();
+  if(!response.ok||!data.url||!data.url.startsWith('https://checkout.stripe.com/'))throw new Error(data.error||'Checkout is unavailable.');
+  window.location.assign(data.url);
+ }catch(error){status.textContent=error.message||'Unable to start checkout.';button.disabled=false;}
+});
+</script></body></html>
