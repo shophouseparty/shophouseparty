@@ -206,3 +206,16 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
   #shop .product-purchase { align-items: flex-start; }
   #shop .product-purchase .card-link { min-height: 44px; }
 }
+
+/* Final gallery alignment: price and Etsy link share a left edge. */
+#shop .product-purchase {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+}
+#shop .product-purchase .card-link {
+  align-self: flex-start;
+  margin: 0;
+  text-align: left;
+}
