@@ -1,52 +1,69 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Your invitation | HOUSEPARTY</title>
 <style>
-:root{--cream:#F7F1E8;--ink:#222721;--green:#213E31;--white:#FFF9F0;--rule:#CFC8BC}
-*{box-sizing:border-box}html{background:var(--cream)}body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-header{height:166px;border-bottom:1px solid var(--rule);padding:30px 7% 0}
-.wordmark{font-family:Georgia,serif;font-size:33px;letter-spacing:.03em}
-.page{display:grid;grid-template-columns:54% 46%;gap:0;max-width:1420px;margin:auto;padding:85px 7% 70px;min-height:550px}
-.copy{max-width:680px}.copy h1{font:400 clamp(62px,6.6vw,95px)/.985 Georgia,serif;letter-spacing:-.058em;margin:0}
-.copy h1 em{font-weight:400}.sub{font-size:20px;line-height:1.5;margin:32px 0 44px}
-.action{background:var(--green);color:var(--white);font:600 17px Arial,sans-serif;border:0;border-radius:2px;min-height:68px;width:min(350px,100%);cursor:pointer}
-.action:disabled{opacity:.55;cursor:not-allowed}.action:focus-visible{outline:3px solid #c2833d;outline-offset:3px}
-.signoff{font:italic 27px Georgia,serif;margin-top:32px}
-.art-stage{display:flex;justify-content:flex-start;align-items:flex-start;padding:0 0 15px 32px}
-.art-frame{width:min(100%,425px);aspect-ratio:9/16;background:#E9DFD1;position:relative;box-shadow:16px 16px 0 #E9DFD1}
-.art-frame::after{content:"";position:absolute;inset:8%;border:1px solid rgba(34,39,33,.14)}
-.state{min-height:1.4em;font-size:14px;line-height:1.5;margin-top:17px;max-width:480px}
-@media(max-width:760px){header{height:126px;padding:25px 25px 0}.wordmark{font-size:28px}.page{display:block;padding:25px 25px 70px}.copy h1{font-size:clamp(41px,12.8vw,50px)}.sub{font-size:15.5px;margin:19px 0 29px}.art-stage{padding:0;margin:0 0 29px}.art-frame{width:min(72vw,298px)}.action{min-height:62px;width:100%;font-size:16px}.signoff{font-size:22px;margin-top:23px}.state{font-size:13px}}
+:root{--cream:#F7F1E8;--ink:#222721;--green:#213E31;--cream-line:#CFC8BC;--warm-mat:#E9DFD1;--button-text:#FFF9F0}
+*{box-sizing:border-box}html{background:var(--cream)}body{margin:0;background:var(--cream);color:var(--ink);-webkit-font-smoothing:antialiased}
+.site-header{height:166px;display:flex;align-items:flex-start;padding:26px 7% 0;position:relative}
+.site-header::after{content:'';height:1px;position:absolute;top:166px;left:7%;right:7%;background:var(--cream-line)}
+.brand-logo{display:block;width:355px;max-width:100%;height:auto;object-fit:contain}
+.layout{min-height:calc(100vh - 166px);max-width:1440px;margin:0 auto;padding:35px 7% 56px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);grid-template-rows:auto auto;grid-template-areas:'intro artwork' 'action artwork';column-gap:38px;align-content:center}
+.intro{grid-area:intro;align-self:end;padding-bottom:0}
+h1{font-family:'GFS Didot','Times New Roman',serif;font-weight:400;font-size:clamp(71px,6.6vw,97px);line-height:.985;letter-spacing:-.058em;margin:0}
+h1 em{font-weight:400;font-style:italic}
+.support{font:400 20px/1.5 'Inter',Arial,sans-serif;letter-spacing:-.018em;margin:32px 0 0}
+.action{grid-area:action;align-self:start;padding-top:62px}
+.download{appearance:none;border:0;background:var(--green);color:var(--button-text);height:68px;min-width:350px;border-radius:2px;padding:0 31px;display:inline-flex;justify-content:center;align-items:center;font:500 17px/1.3 'Inter',Arial,sans-serif;letter-spacing:-.02em;cursor:pointer}
+.download:disabled{opacity:.56;cursor:not-allowed}
+.download:focus-visible{outline:3px solid #9D7133;outline-offset:4px}
+.closing{margin:32px 0 0;font:italic 27px/1.15 'EB Garamond',Georgia,serif;letter-spacing:0;color:var(--ink)}
+.artwork-panel{grid-area:artwork;display:flex;align-items:center;justify-content:flex-start;padding:3px 9px 3px 0}
+.artwork-mat{position:relative;flex:none;width:min(100%,425px)}
+.artwork-mat:before{content:'';position:absolute;inset:18px -16px -18px 16px;background:var(--warm-mat);border-radius:1px}
+.artwork-mat img{display:block;position:relative;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain;filter:drop-shadow(0 18px 26px rgba(31,30,24,.16));border:0}
+.status{font:400 13px/1.5 Arial,sans-serif;margin:18px 0 0;max-width:390px}
+.status:empty{display:none}.brand-logo[src=""],.artwork-mat img[src=""]{visibility:hidden}
+@media(max-width:850px){
+.site-header{height:126px;justify-content:flex-start;padding:17px 25px 0}
+.site-header::after{top:126px;left:23px;right:23px}
+.brand-logo{width:255px;max-width:85vw;height:auto}
+.layout{display:grid;min-height:initial;padding:25px 25px 42px;grid-template-columns:1fr;grid-template-rows:auto auto auto;grid-template-areas:'intro' 'artwork' 'action';gap:0}
+.intro{padding:0}h1{font-size:clamp(44px,12.8vw,57px);letter-spacing:-.059em;line-height:.99}
+.support{margin:19px 0 0;font-size:15.5px;letter-spacing:-.025em;line-height:1.45;white-space:nowrap}
+.artwork-panel{justify-content:flex-start;padding:29px 0 0}
+.artwork-mat{width:min(71.8vw,298px)}.artwork-mat:before{inset:11px -11px -11px 11px}
+.artwork-mat img{filter:drop-shadow(0 10px 15px rgba(31,30,24,.15))}
+.action{padding:29px 0 0;text-align:left}
+.download{width:100%;min-width:0;min-height:62px;height:62px;font-size:16px}
+.closing{margin:23px 0 0;font-size:22px}
+}
+@media(max-width:355px){.layout{padding-left:20px;padding-right:20px}.support{font-size:13.8px}.artwork-mat{width:min(72vw,290px)}}
 </style></head>
-<body><header><div class="wordmark" aria-label="HOUSEPARTY">HOUSEPARTY</div></header>
-<main class="page">
-<section class="copy">
-<h1>The group<br>chat is<br><em>calling.</em></h1>
-<p class="sub">Your invitation is ready to enter the chat</p>
-<div class="art-stage" aria-hidden="true"><div class="art-frame"></div></div>
-<button class="action" type="button" id="download" disabled>Download your invitation</button>
-<p class="signoff">Save it. Text it. Come over.</p>
-<p class="state" id="status" role="status" aria-live="polite">Verifying your Stripe sandbox purchase…</p>
-</section></main>
+<body>
+<header class="site-header"><img class="brand-logo" src="/.netlify/functions/a01-design-asset?type=logo" alt="HOUSEPARTY logo with disco ball and dangling vintage telephone"></header>
+<main class="layout">
+<section class="intro"><h1>The group<br>chat is<br><em>calling.</em></h1>
+<p class="support">Your invitation is ready to enter the chat</p></section>
+<div class="artwork-panel"><div class="artwork-mat"><img src="/.netlify/functions/a01-design-asset?type=master" alt="Party at Ours — the exact approved HOUSEPARTY Disco Queen invitation"></div></div>
+<section class="action"><button id="download" class="download" disabled type="button">Download your invitation</button>
+<p class="closing">Save it. Text it. Come over.</p>
+<p class="status" id="status" role="status" aria-live="polite">Verifying your purchase…</p></section>
+</main>
 <script>
 (async()=>{
- const button=document.getElementById('download');
- const status=document.getElementById('status');
- const id=new URLSearchParams(location.search).get('session_id')||'';
- if(!/^cs_test_[a-zA-Z0-9_]{12,200}$/.test(id)){status.textContent='We could not verify this purchase. Please return to your Stripe checkout confirmation.';return}
- try{
-  const r=await fetch('/.netlify/functions/a01-session-status?session_id='+encodeURIComponent(id),{cache:'no-store'});
-  const data=await r.json();
-  if(!r.ok||!data.verified){status.textContent='Your payment could not be verified. No download has been authorized.';return}
-  status.textContent='Purchase verified. Your approved invitation is available when the private file check passes.';
-  // A verified Stripe session is required on every file request; no public customer PNG link exists.
-  button.disabled=false;
-  button.addEventListener('click',()=>{
-   status.textContent='Preparing your secure invitation download…';
-   // Navigate only on a direct click, no background/preload or automatic file exposure.
-   window.location.assign('/.netlify/functions/a01-download?session_id='+encodeURIComponent(id));
-  });
- }catch(error){status.textContent='We could not reach Stripe verification. Please try refreshing this page.';}
+const btn=document.querySelector('#download'),status=document.querySelector('#status');
+const id=new URLSearchParams(location.search).get('session_id')||'';
+if(!/^cs_test_[a-zA-Z0-9_]{12,200}$/.test(id)){status.textContent='We could not verify this purchase. Please return to your checkout confirmation.';return}
+try{
+ const response=await fetch('/.netlify/functions/a01-session-status?session_id='+encodeURIComponent(id),{cache:'no-store'});
+ const data=await response.json();
+ if(!response.ok||!data.verified){status.textContent='Your purchase could not be verified. No download has been authorized.';return}
+ btn.disabled=false;status.textContent='';
+ btn.addEventListener('click',()=>{
+  btn.disabled=true;status.textContent='Preparing your secure invitation download…';
+  window.location.assign('/.netlify/functions/a01-download?session_id='+encodeURIComponent(id));
+ });
+}catch(e){status.textContent='We could not verify your payment. Please refresh the page to retry.';}
 })();
 </script></body></html>
