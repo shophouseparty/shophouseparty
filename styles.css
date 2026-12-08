@@ -105,5 +105,6 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
 .bundles-occasion-tile:hover .bundles-tile-fan img:nth-child(1),.bundles-occasion-tile:focus-visible .bundles-tile-fan img:nth-child(1){transform:rotate(-12deg) translateY(-5px)}
 .bundles-occasion-tile:hover .bundles-tile-fan img:nth-child(2),.bundles-occasion-tile:focus-visible .bundles-tile-fan img:nth-child(2){transform:translateY(calc(-7% - 5px))}
 .bundles-occasion-tile:hover .bundles-tile-fan img:nth-child(3),.bundles-occasion-tile:focus-visible .bundles-tile-fan img:nth-child(3){transform:rotate(12deg) translateY(-5px)}
+#featured-wildcard-bundle .bundle-art{background:#d2d8c8}
 #featured-wildcard-bundle{scroll-margin-top:40px}
 #featured-wildcard-bundle:focus{outline:none}
