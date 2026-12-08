@@ -7,29 +7,44 @@ const family=document.querySelector('#family');
 const count=document.querySelector('#result-count');
 const more=document.querySelector('#load-more');
 const empty=document.querySelector('#empty-state');
+const currentShopFilter=document.querySelector('#current-shop-filter');
+const currentShopFilterText=document.querySelector('#current-shop-filter-text');
 const dialog=document.querySelector('#detail-dialog');
 const dialogContent=document.querySelector('#dialog-content');
-let products=[],bundles=[],section='All',limit=64,returnFocus=null;
+let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFocus=null;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const productById=id=>products.find(item=>item.id===id);
-const featureOrder=['D08','P01','A05','BD05','M05','G01','DN05','A02','D02','BD03','B01','A03'];
+const featureOrder=['D03','G04','BD01','M05','B01','M01','P08','A03','G01','M08','DN03','A04'];
+// M01 is the approved sixth featured product; its artwork and Etsy destination are preserved from the catalogue.
+const initialGalleryLimit=()=>section==='All'&&occasionChoice==='All'&&family.value==='All'&&!search.value.trim()?featureOrder.filter(id=>products.some(p=>p.id===id&&!p.custom)).length:12;
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
+const styleFamilies={'Disco Queen':['House Classics','Sunglasses'],'Vintage':['Classic Vintage'],'Retro':['Retro'],'Wildcard':['Green Ransom Note','Pink Collage','Oxblood Collage','Celestial']};
+const occasionGroups={'Party':['Party'],'Pizza':['Pizza'],'Birthday':['Birthday'],'Drinks':['Drinks'],'Movies':['Movies'],'Games':['Games'],'Dinner':['Dinner']};
+const matchesStyle=(product,style)=>style==='All'||(styleFamilies[style]||[]).includes(product.family);
+const matchesOccasion=(product,occasion)=>occasion==='All'||(occasionGroups[occasion]||[]).includes(product.occasion);
+function syncShopTiles(){document.querySelectorAll('[data-shop-occasion]').forEach(btn=>{const active=btn.dataset.shopOccasion===occasionChoice;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-shop-style]').forEach(btn=>{const active=btn.dataset.shopStyle===family.value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
+function clearSectionTabs(){section='All';document.querySelectorAll('[data-section]').forEach(btn=>{const active=btn.dataset.section==='All';btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
+function goToInvitationEdit(){document.querySelector('#shop').scrollIntoView({behavior:'smooth',block:'start'})}
 const colour=p=>p.family==='Pink Collage'?'pink':p.family==='Classic Vintage'?'blue':p.family==='Oxblood Collage'?'red':'green';
 function renderProducts(){
  const query=search.value.trim().toLowerCase();
- const filtered=products.filter(p=>(section==='All'||p.section===section)&&(family.value==='All'||p.family===family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
+ const filtered=products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
+ const names=[occasionChoice!=='All'?occasionChoice:null,family.value!=='All'?family.value:null,section!=='All'?section:null].filter(Boolean);
+ currentShopFilter.hidden=names.length===0;
+ currentShopFilterText.textContent=names.length?'Showing '+names.join(' · '):'';
  const shown=filtered.slice(0,limit);
- grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview ${colour(p)}" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-meta"><span>${escapeHTML(p.family)}</span><span class="product-number">${p.id}</span></div><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><p class="product-description">${escapeHTML(niceName(p))}</p><p class="card-link">${p.custom?'Custom example · $25 USD':'$4.99 USD'}</p><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">${p.custom?'Customize this style':'Shop on Etsy'} ↗</a></article>`).join('');
+ grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-info"><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><div class="product-purchase"><span class="product-price">$5</span><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">Shop on Etsy <span aria-hidden="true">↗</span></a></div></div></article>`).join('');
  count.textContent=`${filtered.length} ${filtered.length===1?'design':'designs'}${filtered.length>limit?` · showing ${shown.length}`:''}`;
  more.hidden=filtered.length<=limit;
+ if(!more.hidden)more.innerHTML='Show more invitations <span aria-hidden="true">↓</span>';
  empty.hidden=filtered.length!==0;
 }
 function renderBundles(){
  const ordered=[...bundles].sort((a,b)=>(a.id==='BND02'?-1:b.id==='BND02'?1:0));
  bundleGrid.innerHTML=ordered.map(b=>{
   const heroIds=b.id==='BND07'?['D08','P01','BD03','G01','B01','M01','A02','DN05']:b.ids.slice(0,3);
-  return `<article class="bundle-card"><button type="button" data-bundle="${b.id}" aria-label="Explore ${escapeHTML(b.name)}, ${b.ids.length} designs"><div class="bundle-art">${heroIds.map(id=>{const p=productById(id);return `<img src="${p.image}" alt="${escapeHTML(niceName(p))}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy">`}).join('')}<span class="bundle-count">${b.ids.length} designs in the collection</span></div><div><h3>${escapeHTML(b.name)} <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></h3><p>${escapeHTML(b.line)}</p><p>${b.ids.length} invitations · ${b.formats} · $${b.price} USD</p>${b.id==='BND07'?`<span class="bundle-cta">Explore all ${b.ids.length} designs</span>`:''}</div></button><a class="card-link" href="${b.url}" target="_blank" rel="noopener">${b.url===ETSY?'Explore the Etsy shop':'Shop bundle on Etsy'} ↗</a></article>`;
+  return `<article class="bundle-card" ${b.id==='BND05'?'id="featured-wildcard-bundle" tabindex="-1"':''}><button type="button" data-bundle="${b.id}" aria-label="Explore ${escapeHTML(b.name)}, ${b.ids.length} designs"><div class="bundle-art">${heroIds.map(id=>{const p=productById(id);return `<img src="${p.image}" alt="${escapeHTML(niceName(p))}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy">`}).join('')}<span class="bundle-count">${b.ids.length} designs in the collection</span></div><div><h3>${escapeHTML(b.name)} <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></h3><p>${escapeHTML(b.line)}</p><p>${b.ids.length} invitations · ${b.formats} · $${b.price} USD</p>${b.id==='BND07'?`<span class="bundle-cta">Explore all ${b.ids.length} designs</span>`:''}</div></button><a class="card-link" href="${b.url}" target="_blank" rel="noopener">${b.url===ETSY?'Explore the Etsy shop':'Shop bundle on Etsy'} ↗</a></article>`;
  }).join('');
 }
 function openDialog(content){
@@ -48,12 +63,17 @@ function showBundle(id){
 document.addEventListener('click',event=>{
  const product=event.target.closest('[data-product]');if(product){showProduct(product.dataset.product);return}
  const bundle=event.target.closest('[data-bundle]');if(bundle){showBundle(bundle.dataset.bundle);return}
- const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;limit=64;document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}
+ const bundleScrollTile=event.target.closest('[data-bundle-scroll]');if(bundleScrollTile){const target=document.querySelector('#featured-wildcard-bundle');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const customizeTile=event.target.closest('[data-customize-tile]');if(customizeTile){document.querySelector('#custom').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const occasionTile=event.target.closest('[data-shop-occasion]');if(occasionTile){occasionChoice=occasionTile.dataset.shopOccasion;family.value='All';search.value='';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit();return}
+ const styleTile=event.target.closest('[data-shop-style]');if(styleTile){family.value=styleTile.dataset.shopStyle;occasionChoice='All';search.value='';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit();return}
+ const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;occasionChoice='All';limit=initialGalleryLimit();syncShopTiles();document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}
 });
-search.addEventListener('input',()=>{limit=64;renderProducts()});
-family.addEventListener('change',()=>{limit=64;renderProducts()});
+search.addEventListener('input',()=>{limit=initialGalleryLimit();renderProducts()});
+family.addEventListener('change',()=>{limit=initialGalleryLimit();syncShopTiles();renderProducts()});
 more.addEventListener('click',()=>{const previous=grid.children.length;limit+=12;renderProducts();grid.children[previous]?.querySelector('button')?.focus({preventScroll:true})});
-document.querySelector('#reset-filters').addEventListener('click',()=>{search.value='';family.value='All';document.querySelector('[data-section="All"]').click();search.focus()});
+document.querySelector('#clear-current-filter').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit()});
+document.querySelector('#reset-filters').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';syncShopTiles();document.querySelector('[data-section="All"]').click();search.focus()});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
 dialog.addEventListener('close',()=>{document.body.style.overflow='';returnFocus?.focus({preventScroll:true})});
@@ -63,6 +83,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menuButton.
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){menuButton.click();menuButton.focus()}});
 fetch('catalog.json').then(response=>{if(!response.ok)throw new Error('Catalogue unavailable');return response.json()}).then(data=>{
  products=data.products.sort((a,b)=>{const ai=featureOrder.indexOf(a.id),bi=featureOrder.indexOf(b.id);return (ai<0?100:ai)-(bi<0?100:bi)});bundles=data.bundles;
- const families=[...new Set(products.map(p=>p.family))].sort();family.innerHTML='<option value="All">All styles</option>'+families.map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
+ limit=initialGalleryLimit();
+ family.innerHTML='<option value="All">All styles</option>'+Object.keys(styleFamilies).map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
  renderProducts();renderBundles();
 }).catch(()=>{count.textContent='The catalogue could not load.';grid.innerHTML=`<p>Please refresh to try again, or <a href="${ETSY}">explore the invitations on Etsy</a>.</p>`;more.hidden=true});
