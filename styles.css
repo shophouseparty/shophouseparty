@@ -232,7 +232,7 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
 /* Mobile product preview: purchase option stays visible without reducing artwork. */
 .dialog-purchase-bar{display:none}
 @media(max-width:760px){
-  #detail-dialog[data-product-preview="true"]{position:relative;overflow:hidden}
+  #detail-dialog[data-product-preview="true"]{overflow:hidden}
   #detail-dialog[data-product-preview="true"] .dialog-close{position:absolute;top:14px;right:14px;margin:0;float:none}
   #detail-dialog[data-product-preview="true"] #dialog-content{max-height:90dvh;overflow-y:auto;overscroll-behavior:contain;padding-bottom:90px;box-sizing:border-box}
   #detail-dialog[data-product-preview="true"] .dialog-purchase-bar{
