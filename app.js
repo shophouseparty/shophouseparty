@@ -11,11 +11,11 @@ const currentShopFilter=document.querySelector('#current-shop-filter');
 const currentShopFilterText=document.querySelector('#current-shop-filter-text');
 const dialog=document.querySelector('#detail-dialog');
 const dialogContent=document.querySelector('#dialog-content');
-let products=[],bundles=[],section='All',occasionChoice='All',limit=11,returnFocus=null;
+let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFocus=null;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const productById=id=>products.find(item=>item.id===id);
-const featureOrder=['D03','G04','BD01','M05','B01','WP01','P08','A03','G01','M08','DN03','A04'];
-// WP01 is reserved in slot six but must not render until an approved image and verified Etsy product are added.
+const featureOrder=['D03','G04','BD01','M05','B01','M01','P08','A03','G01','M08','DN03','A04'];
+// M01 is the approved sixth featured product; its artwork and Etsy destination are preserved from the catalogue.
 const initialGalleryLimit=()=>section==='All'&&occasionChoice==='All'&&family.value==='All'&&!search.value.trim()?featureOrder.filter(id=>products.some(p=>p.id===id&&!p.custom)).length:12;
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
