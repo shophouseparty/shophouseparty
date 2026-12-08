@@ -11,6 +11,7 @@ const currentShopFilter=document.querySelector('#current-shop-filter');
 const currentShopFilterText=document.querySelector('#current-shop-filter-text');
 const dialog=document.querySelector('#detail-dialog');
 const dialogContent=document.querySelector('#dialog-content');
+const dialogPurchaseLink=document.querySelector('#dialog-purchase-link');
 let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFocus=null;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const productById=id=>products.find(item=>item.id===id);
@@ -51,14 +52,18 @@ function renderBundles(){
 function openDialog(content){
  if(!dialog.open){returnFocus=document.activeElement;dialogContent.innerHTML=content;dialog.showModal();document.body.style.overflow='hidden'}else dialogContent.innerHTML=content;
  dialog.scrollTop=0;
+ dialogContent.scrollTop=0;
  dialog.querySelector('.dialog-close').focus({preventScroll:true});
 }
 function showProduct(id){
  const p=productById(id);if(!p)return;
+ dialog.dataset.productPreview='true';
+ dialogPurchaseLink.href=p.url||ETSY;
  openDialog(`<div class="product-detail"><div class="detail-art"><img src="${p.image}" alt="${escapeHTML(p.title)} — ${escapeHTML(niceName(p))}" width="${p.previewSize[0]}" height="${p.previewSize[1]}"></div><div class="detail-copy"><p class="eyebrow">${escapeHTML(p.family)} / ${escapeHTML(p.occasion)}</p><h2 id="dialog-title">${escapeHTML(p.title)}</h2><p class="detail-name">${escapeHTML(niceName(p))}</p><p class="detail-text">A very good excuse to come over.<br>Drop the invite into the group chat. Add the where and when in your message. Let your friends take it from there.</p><div class="detail-specs">Finished digital artwork · No physical item<br>No editing or Canva account needed</div><a class="button dark" href="${p.url||ETSY}" target="_blank" rel="noopener">Explore on Etsy <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a><p class="detail-note">Opens the HOUSEPARTY shop. See Etsy for current availability, pricing and included files. This is a preview of the artwork.</p></div></div>`);
 }
 function showBundle(id){
  const b=bundles.find(item=>item.id===id);if(!b)return;
+ delete dialog.dataset.productPreview;
  openDialog(`<div class="bundle-detail"><p class="eyebrow">${b.ids.length} designs · ${escapeHTML(b.formats)}</p><h2 id="dialog-title">${escapeHTML(b.name)}</h2><p>${escapeHTML(b.line)} Every design pictured below is part of this prepared collection.</p><div class="bundle-detail-grid">${b.ids.map(id=>{const p=productById(id);return `<button type="button" class="bundle-item" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))}"><img src="${p.image}" alt="${escapeHTML(p.title)} — ${escapeHTML(niceName(p))}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span>${escapeHTML(p.title)}<br>${escapeHTML(niceName(p))}</span></button>`}).join('')}</div><a class="button dark" href="${b.url||ETSY}" target="_blank" rel="noopener">Explore collections on Etsy <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a><p class="detail-note">Opens the HOUSEPARTY shop. Please check the Etsy listing for current availability, price, delivery format and the final contents.</p></div>`);
 }
 document.addEventListener('click',event=>{
