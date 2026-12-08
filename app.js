@@ -35,7 +35,7 @@ function renderProducts(){
  grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-info"><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><div class="product-purchase"><span class="product-price">$5</span><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">Shop on Etsy <span aria-hidden="true">↗</span></a></div></div></article>`).join('');
  count.textContent=`${filtered.length} ${filtered.length===1?'design':'designs'}${filtered.length>limit?` · showing ${shown.length}`:''}`;
  more.hidden=filtered.length<=limit;
- if(!more.hidden)more.innerHTML=`Show ${Math.min(12,filtered.length-limit)} more invitations <span aria-hidden="true">↓</span>`;
+ if(!more.hidden)more.innerHTML='Show more invitations <span aria-hidden="true">↓</span>';
  empty.hidden=filtered.length!==0;
 }
 function renderBundles(){
