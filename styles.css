@@ -249,3 +249,27 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
   .dialog-purchase-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   #detail-dialog[data-product-preview="true"] .detail-art{padding-bottom:30px}
 }
+
+/* Invitation preview carousel: functional navigation, never alters source artwork. */
+.detail-art{position:relative}
+.detail-gallery-nav{
+ position:absolute;left:10px;right:10px;bottom:9px;z-index:2;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+ pointer-events:none;
+}
+.detail-gallery-nav button{
+ pointer-events:auto;display:grid;place-items:center;width:44px;height:44px;
+ border:1px solid rgba(42,43,35,.28);border-radius:50%;
+ color:var(--ink);background:rgba(249,246,239,.94);cursor:pointer;
+ box-shadow:0 2px 8px rgba(0,0,0,.09);
+}
+.detail-gallery-nav button svg{width:21px;height:21px}
+.detail-gallery-nav button:hover{background:var(--paper)}
+.detail-gallery-nav button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.detail-gallery-count{padding:6px 10px;background:rgba(249,246,239,.95);
+ font-size:12px;letter-spacing:.05em;color:var(--ink);border-radius:2px}
+@media(max-width:760px){
+ #detail-dialog[data-product-preview="true"] .detail-gallery-nav{bottom:6px;left:12px;right:12px}
+ #detail-dialog[data-product-preview="true"] .detail-gallery-count{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.detail-gallery-nav button{transition:none}}
