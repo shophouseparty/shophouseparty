@@ -108,3 +108,19 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
 #featured-wildcard-bundle .bundle-art{background:#d2d8c8}
 #featured-wildcard-bundle{scroll-margin-top:40px}
 #featured-wildcard-bundle:focus{outline:none}
+
+/* Invitation Edit: gallery-like, consistent portrait artwork staging; no alteration to source images. */
+#shop .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(16px,2.1vw,30px);row-gap:clamp(30px,3vw,46px)}
+#shop .product-card{display:flex;flex-direction:column;min-width:0;background:transparent}
+#shop .product-preview,#shop .product-preview.pink,#shop .product-preview.green,#shop .product-preview.blue,#shop .product-preview.red{background:#f9f6ef!important;border:1px solid #e6e1d7;aspect-ratio:3/4;padding:20px!important;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#shop .product-preview img{display:block;width:100%!important;height:100%!important;max-width:100%;max-height:100%;object-fit:contain!important;object-position:center!important;filter:none;box-shadow:none!important;transition:transform .25s ease}
+#shop .product-preview:hover img,#shop .product-preview:focus-visible img{transform:scale(1.03)}
+#shop .product-info{display:flex;flex-direction:column;gap:12px;padding-top:13px;flex:1}
+#shop .product-card h3{font:clamp(20px,1.75vw,27px)/1.15 var(--serif);min-height:0;letter-spacing:-.025em}
+#shop .product-name{text-align:left}
+#shop .product-purchase{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:7px 12px;margin-top:auto}
+#shop .product-price{font-size:14px;font-weight:600;color:var(--ink)}
+#shop .product-purchase .card-link{margin:0;text-decoration:none;font-size:13px;color:var(--red);white-space:nowrap}
+#shop .product-purchase .card-link:hover{text-decoration:underline}
+@media(max-width:1050px){#shop .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){#shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:27px}#shop .product-preview{padding:10px!important;aspect-ratio:3/4}#shop .product-info{gap:9px;padding-top:11px}#shop .product-card h3{font-size:clamp(18px,5vw,23px)}#shop .product-price{font-size:13px}#shop .product-purchase .card-link{font-size:12px;white-space:normal}}
