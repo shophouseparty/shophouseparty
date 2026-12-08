@@ -1,57 +1,71 @@
-# HOUSEPARTY | CMO copy rollout map
-Source of truth: [CMO customer-experience copy v1](./CMO_CUSTOMER_EXPERIENCE_COPY_v1.md), received December 8, 2026.
+# HOUSEPARTY | CMO Copy Implementation Map — v2
 
-Status: **PREVIEW-ONLY. Not a production authorization.**
+**Current source of truth:** [CMO founder-approved Stripe copy v2](./CMO_CUSTOMER_EXPERIENCE_COPY_v2.md) (December 8, 2026).  
+**Archived superseded wording:** [CMO v1](./CMO_CUSTOMER_EXPERIENCE_COPY_v1.md), retained for recovery/reference only.  
+**Build status:** PREVIEW-ONLY. No live copy or checkout migration authorized.
 
-## Applied and testable now
+## Protected final copy
 
-| Surface | Copy source | Repo implementation | Status |
-| --- | --- | --- | --- |
-| A01 $5 product description | Section 1 | `stripe-a01-pilot.html` | Updated in sandbox preview |
-| A01 $5 primary CTA | `Get the invite — $5` | `stripe-a01-pilot.html` | Updated in sandbox preview |
-| $5 fulfillment reassurance | `Digital PNG · Ready to text · No shipping` | `stripe-a01-pilot.html` | Updated in sandbox preview |
-| Checkout reassurance | `Secure checkout powered by Stripe…` | `stripe-a01-pilot.html` | Updated in sandbox preview |
-| Catalog return | `Keep browsing` | `stripe-a01-pilot.html` | Updated in sandbox preview |
-| Post-purchase A01 page | Four locked strings in Concept 03 | `stripe-a01-result.html` | **Locked; do not rewrite** |
+**A01 post-purchase Concept 03 (LOCKED, unchanged):**
+- The group chat is calling.
+- Your invitation is ready to enter the chat
+- Download your invitation
+- Save it. Text it. Come over.
 
-A01 sandbox product page now calls `commerce-checkout` with verified SKU `A01`; approved visual preview retrieved from checksum-validated `a01-design-asset`. It remains conspicuously labeled sandbox/no real charge.
+**Ready-to-send transactional email (NEWLY APPROVED AND LOCKED):**
+- Subject: For immediate circulation.
+- Your invitation has arrived.
+- You're about to elevate the group chat. You know the one.
+- Download your invitation
+- Save it to your phone. Send it to your people. Somebody better bring ice.
 
-## Prepared for Stripe cutover; do NOT show to production customers yet
+The email intentionally has a different closing line from the on-site screen. Never merge, swap or paraphrase.
 
-| Existing UI | Files / likely selectors | CMO v1 replacement | Launch gate |
-| --- | --- | --- | --- |
-| Header shopping link | `index.html` `.nav-etsy` | `Shop invitations` -> `#shop` | All active purchase paths ready |
-| Product cards | `app.js` `renderProducts()` | `Get the invite — $5` | Enabled SKU manifest, secure file for each product |
-| Preview modal CTA | `app.js` `showProduct()`; `index.html` `#dialog-purchase-link` | `Get the invite — $5` | Secure Stripe checkout for each SKU |
-| Sticky mobile purchase bar | `index.html` `#dialog-purchase-link` | `Get the invite — $5` | Same verified checkout, thumb UX QA |
-| Custom offer card | `index.html` `.custom-invite` | `Make it yours — $25` -> custom brief | Brief intake + confirmation before payment |
-| $45 offer card | `index.html` corresponding offer card | `Get the full kit — $45` -> custom brief | Brief intake + confirmation before payment |
-| Custom form | New section/page | `Tell us about your night.`, `Send my details` | Store encrypted/minimized intake, spam protection, owner notification and queue |
-| How It Works | `index.html` `#how-it-works` | CMO Section 6 steps 01–03 | End-to-end download and customs ready |
-| FAQs | `index.html` `.faq-list` | CMO Section 4 | Email recovery available and policy founder-approved |
-| Footer/header/shop metadata | `index.html`, `app.js`, `catalog.json` | Remove outdated Etsy promises and links | No routes depend on Etsy |
-| Customer announcement | Website after go-live | `The shop has come home.` | Live checkout & delivery verified by real purchase |
+## Implemented in review branch
 
-## Required functional gates behind CMO promises
+| Surface | Repo file | Status |
+|---|---|---|
+| A01 Concept 03 confirmation | stripe-a01-result.html | Locked, unchanged |
+| A01 ready-to-send product | stripe-a01-pilot.html | v2 recommended headline/reassurance in sandbox preview |
+| How It Works | index.html / #how-it-works | v2 recommended steps 01/02 and founder-approved benchmark step 03 in preview |
+| Delivery-email HTML/plain text | netlify/functions/_lib/ready-to-send-email.mjs | Exact LOCKED template implemented; no sending performed |
+| Delivery-email visual review | email-a01-preview.html | Noindex preview with deliberately inactive CTA |
+| Product catalog Etsy links | catalog.json, app.js, index.html | UNCHANGED, awaiting verified Stripe mappings |
+| $25/$45 storefront/custom CTA | index.html | UNCHANGED, awaiting managed order intake + founder review |
+| Refund policy | No live policy update | HOLD: founder and Commerce Chair approval |
 
-**Email A: 'We'll also email your download link.'** MUST NOT be published before a reliable, verified, time-bounded email entitlement/recovery mechanism is deployed. Do not email the raw `session_id` as a permanent password-equivalent bearer token. Use secure purchase-linked capability tokens or a verified email recovery path, with controlled lifetime/rotation and logs. A hosted Checkout success-page is not a substitute for webhook-based receipts/fulfillment.
+## Email is NOT yet live: mandatory engineering tasks
 
-**Custom orders:** The CMO copy explicitly says: `Made to order, not an instant download. We'll confirm your details and turnaround before payment.` Therefore implement *brief submitted -> owner review and quote/turnaround -> Stripe payment link -> order confirmation -> proof -> revision -> delivery*, not an instant $25/$45 one-click checkout that takes payment without intake/confirmation. Confirm expected proof date before sending Email B.
+The renderer exports renderReadyToSendEmail({downloadUrl}), with:
+- Exact approved HTML and plain-text copy, brand palette #F7F1E8 / #222721 / #213E31.
+- Input validation that only accepts a long opaque download capability at https://shophouseparty.com/download/[TOKEN].
+- Explicit refusal to construct emails from a raw Stripe session_id or a public PNG URL.
 
-**Refund policy:** The policy in CMO Section 4 is **proposed, founder approval required**. Do not publish as finalized until founder and Commerce Chair confirm compliance and operational handling.
+**No transactional emails are sent at this stage.** Next tasks:
+1. Stripe-signed webhook verification, idempotent paid-order creation and reliable retry handling.
+2. Purchase-linked, time-limited capability issuance + secure download-recovery endpoint; never assume success-page redirect is durable entitlement.
+3. Connect transactional email provider and verify sender/domain authentication, bounce/failed-send monitoring, deliverability; keys stay server-side.
+4. Send ONLY after confirmed payment AND verified SKU/file entitlement; implement secure link recovery.
+5. QA sandbox email/mobile save, invalid/expired links, order mismatch, duplicate events, refunds/revocations, no payment.
+6. Live environment requires founder approval and Commerce Chair live-readiness gate.
 
-**Tax and live payments:** Do not assume tax-exempt; complete live Stripe account, verified product prices, registrations/Stripe Tax decisions, support/refunds and distinction between test/live secrets. Stripe sandbox is not authorization for real charges.
+## Approved vs. recommended
 
-**Seven legacy bundles:** Current `catalog.json` contains 7 bundles with varying prices. No universal `$5` CTA should be applied to bundles. Separate approved SKU/entitlement/fulfillment mapping is required.
+- **Founder-approved:** A01 success lines (exact); ready-to-send transactional email subject/body (exact); How It Works step 03 exact wording.
+- **Recommended, in preview for review:** $5 product headline "Your social calendar called.", support "It wants better invitations.", CTA "Get the invite — $5", reassurance "Instant download. Group-chat ready. Zero postage.", checkout headline "Let's make this official."; How It Works steps 01/02.
+- **Recommended, not yet published:** $25 "Make it yours — $25", $45 "The whole affair — $45", custom-order emails, missing-download support, and "A change of address." announcement.
+- **HOLD:** Refund/cancellation policy requires founder and Commerce Chair approval.
 
-**All 52 ready-to-send products:** Need exact 3:4 approved customer assets and SHA-256/ID mapping from Creative Studio before enabling the new direct purchase CTA. If a product lacks verified fulfillment, preserve its existing legitimate purchase path until cutover or explicitly mark it unavailable, never route to the wrong file.
+## No Etsy cutover until fulfillment
 
-## Website Studio review checklist
+Etsy references in cards, modal/sticky buy bar, bundles, header/footer, FAQs, noscript, and custom offers remain untouched in production. Current catalog: 52 standard products, 4 custom-marked records, 7 bundles. Not every bundle is approved for migration. Do not globally replace URLs before exact SKU/file/Stripe mapping is verified.
 
-- [ ] CMO copy in preview matches approved source and keeps locked Concept 03 copy untouched.
-- [ ] A01 checkout test using reusable route `commerce-checkout`, successful return, downloaded exact 3:4 file.
-- [ ] Product card, modal, sticky bar CTA all route consistently; no Etsy fallback after full launch.
-- [ ] Phone/tablet/desktop visual QA; safe back-navigation and recovery states.
-- [ ] Checkout receipts, download email, replay-safe webhook order ledger, custom order workflow live.
-- [ ] Sales tax, live account, refunds, delivery policies reviewed with Commerce Chair.
-- [ ] Founder reviews final cutover preview before production merge.
+## Review checklist
+
+- [ ] Verify A01 preview v2 product copy while preserving Concept 03.
+- [ ] Compare delivery-email subject and body to exact CMO v2 source.
+- [ ] Confirm renderer rejects non-HOUSEPARTY links and Stripe session URL exposure.
+- [ ] Review email on desktop and mobile.
+- [ ] Add secure webhook/entitlement/email delivery; complete sandbox end-to-end email test.
+- [ ] Secure live account, tax, support readiness with Commerce Chair.
+- [ ] Final founder approval before production merge.
