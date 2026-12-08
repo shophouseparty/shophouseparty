@@ -1,6 +1,7 @@
 // Owner-only smoke test, preview-only. Never exposes the customer's session id or image bytes.
 // Checks the EXACT production-gated A01 download function using an existing paid test session.
 import download from './a01-download.mjs';
+import commerceDownload from './commerce-download.mjs';
 const OWNER_ID='6b130eaba403ac015f19f2a3';
 const json=(status,value)=>new Response(JSON.stringify(value),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Robots-Tag':'noindex, nofollow'}});
 export default async (request,context)=>{
@@ -24,17 +25,21 @@ export default async (request,context)=>{
     return json(409,{passed:false,checks:{sandbox_purchase:true,secure_download:false},message:message.slice(0,160)});
   }
   const body=Buffer.from(await authorized.arrayBuffer());
+  const genericAuthorized=await commerceDownload(validReq,context);
+  const genericFile=genericAuthorized.status===200?Buffer.from(await genericAuthorized.arrayBuffer()):null;
+  const matchesReusableDownload=genericAuthorized.status===200&&genericFile&&genericFile.equals(body);
   const goodContentType=authorized.headers.get('content-type')==='image/png';
   const goodLength=body.length===2020078;
   const valid=goodContentType&&goodLength;
   // Non-session forged request must be denied.
   const badReq=new Request(new URL('/.netlify/functions/a01-download?session_id=forged',request.url),{method:'GET'});
   const forbidden=await download(badReq,context);
-  const deny=forbidden.status===403;
-  return json(valid&&deny?200:409,{
-   passed:valid&&deny,
-   checks:{sandbox_purchase:true,paid_product_verified:true,private_asset_download:valid,forged_session_rejected:deny},
-   message:valid&&deny?'A01 paid Stripe checkout and private PNG download passed server-side smoke test.':'One or more checks failed.'
+  const genericForbidden=await commerceDownload(badReq,context);
+  const deny=forbidden.status===403&&genericForbidden.status===403;
+  return json(valid&&deny&&matchesReusableDownload?200:409,{
+   passed:valid&&deny&&matchesReusableDownload,
+   checks:{sandbox_purchase:true,paid_product_verified:true,private_asset_download:valid,reusable_catalog_delivery:!!matchesReusableDownload,forged_session_rejected:deny},
+   message:valid&&deny&&matchesReusableDownload?'A01 paid Stripe checkout and private PNG download passed server-side smoke test.':'One or more checks failed.'
   });
  }catch(error){
   console.error('A01 owner smoke test failed',error?.name);
