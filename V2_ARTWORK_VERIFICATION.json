@@ -1,0 +1,138 @@
+{
+  "source_zip": "HOUSEPARTY_Homepage_V2_LOCKED_REORDERED_2026-12-07.zip",
+  "verified_count": 11,
+  "assets": [
+    {
+      "section": "Shop by Occasion",
+      "order": 1,
+      "label": "Party",
+      "artwork_id": "WC:A05",
+      "path": "assets/merchandising/party__WC-A05.png",
+      "sha256": "0d692d5d68ca1722ac98388087321f15aba9f86db177682f938a0cda3d7239be",
+      "pixel_dimensions": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "section": "Shop by Occasion",
+      "order": 2,
+      "label": "Pizza",
+      "artwork_id": "DQ:P01",
+      "path": "assets/merchandising/pizza__DQ-P01.png",
+      "sha256": "c3a843b218281c2db806b4c8795d36583cbd45c3686a8bcbc8bd62a9d010df86",
+      "pixel_dimensions": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "section": "Shop by Occasion",
+      "order": 3,
+      "label": "Birthday",
+      "artwork_id": "R:BD03",
+      "path": "assets/merchandising/birthday__R-BD03.jpeg",
+      "sha256": "63c7bb5f7ffa5870f3e20ad47290e1d4a99780a1fc957bd851d1eb8119a1e033",
+      "pixel_dimensions": [
+        326,
+        580
+      ]
+    },
+    {
+      "section": "Shop by Occasion",
+      "order": 4,
+      "label": "Drinks",
+      "artwork_id": "V:D11",
+      "path": "assets/merchandising/drinks__V-D11.jpeg",
+      "sha256": "8294eeb2eae15d35b15f419238e9ad7e3389ddf7fa93cbe05154cdc6ad8e1577",
+      "pixel_dimensions": [
+        326,
+        580
+      ]
+    },
+    {
+      "section": "Shop by Occasion",
+      "order": 5,
+      "label": "Movies",
+      "artwork_id": "V:M07",
+      "path": "assets/merchandising/movies__V-M07.jpeg",
+      "sha256": "02f749c96b9355871cefaa1bc03235c172b77201315ad0c8da97fc86a99b7014",
+      "pixel_dimensions": [
+        326,
+        580
+      ]
+    },
+    {
+      "section": "Shop by Occasion",
+      "order": 6,
+      "label": "Games",
+      "artwork_id": "V:G08",
+      "path": "assets/merchandising/games__V-G08.jpeg",
+      "sha256": "cf40946fa08b7600630617e1901ca5db99d7cc99ad8218c0ffcab445bcedf577",
+      "pixel_dimensions": [
+        326,
+        580
+      ]
+    },
+    {
+      "section": "Shop by Occasion",
+      "order": 7,
+      "label": "Customize",
+      "artwork_id": "DQ:CX01",
+      "path": "assets/merchandising/customize__DQ-CX01.png",
+      "sha256": "9767499805ac5c12ac2383e6ee9434414315055b03f1117d5129df0554f5bfb1",
+      "pixel_dimensions": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "section": "Shop by Style",
+      "order": 1,
+      "label": "Disco Queen",
+      "artwork_id": "DQ:D03",
+      "path": "assets/merchandising/disco_queen__DQ-D03.png",
+      "sha256": "f72cb5061e8e4934f290303e6e2fa763b4e2064de09e7a8803ee3f138044507e",
+      "pixel_dimensions": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "section": "Shop by Style",
+      "order": 2,
+      "label": "Vintage",
+      "artwork_id": "V:A04",
+      "path": "assets/merchandising/vintage__V-A04.jpeg",
+      "sha256": "adfba2cc4af63f1b1b4c0dbbba0adcc21ef111d4538306cd747d30443bcc595d",
+      "pixel_dimensions": [
+        326,
+        580
+      ]
+    },
+    {
+      "section": "Shop by Style",
+      "order": 3,
+      "label": "Retro",
+      "artwork_id": "R:M06",
+      "path": "assets/merchandising/retro__R-M06.jpeg",
+      "sha256": "85899d1315e4854a88c1a13b11573c7507c398c00365fb2ca6115c36639167dc",
+      "pixel_dimensions": [
+        326,
+        580
+      ]
+    },
+    {
+      "section": "Shop by Style",
+      "order": 4,
+      "label": "Wildcard",
+      "artwork_id": "WC:A02",
+      "path": "assets/merchandising/wildcard__WC-A02.png",
+      "sha256": "3e32d877e2d61309388fd11286a473c9f000a3c8a2ede9602d9b5941a4159e77",
+      "pixel_dimensions": [
+        1080,
+        1920
+      ]
+    }
+  ]
+}

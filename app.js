@@ -17,8 +17,8 @@ const productById=id=>products.find(item=>item.id===id);
 const featureOrder=['D08','P01','A05','BD05','M05','G01','DN05','A02','D02','BD03','B01','A03'];
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
-const styleFamilies={'House Classics':['House Classics'],'Vintage':['Classic Vintage'],'Retro':['Retro'],'Wildcard':['Green Ransom Note','Sunglasses','Pink Collage','Oxblood Collage','Celestial']};
-const occasionGroups={'Birthdays':['Birthday'],'Drinks & Parties':['Drinks','Party'],'Dinner & Pizza':['Dinner','Pizza'],'Game Night':['Games'],'Watch Parties':['Movies'],'Just Because':['Party','Book Club']};
+const styleFamilies={'Disco Queen':['House Classics','Sunglasses'],'Vintage':['Classic Vintage'],'Retro':['Retro'],'Wildcard':['Green Ransom Note','Pink Collage','Oxblood Collage','Celestial']};
+const occasionGroups={'Party':['Party'],'Pizza':['Pizza'],'Birthday':['Birthday'],'Drinks':['Drinks'],'Movies':['Movies'],'Games':['Games'],'Dinner':['Dinner']};
 const matchesStyle=(product,style)=>style==='All'||(styleFamilies[style]||[]).includes(product.family);
 const matchesOccasion=(product,occasion)=>occasion==='All'||(occasionGroups[occasion]||[]).includes(product.occasion);
 function syncShopTiles(){document.querySelectorAll('[data-shop-occasion]').forEach(btn=>{const active=btn.dataset.shopOccasion===occasionChoice;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-shop-style]').forEach(btn=>{const active=btn.dataset.shopStyle===family.value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
@@ -28,9 +28,9 @@ const colour=p=>p.family==='Pink Collage'?'pink':p.family==='Classic Vintage'?'b
 function renderProducts(){
  const query=search.value.trim().toLowerCase();
  const filtered=products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
- const filterNames=[occasionChoice!=='All'?occasionChoice:null,family.value!=='All'?family.value:null,section!=='All'?section:null].filter(Boolean);
- currentShopFilter.hidden=filterNames.length===0;
- currentShopFilterText.textContent=filterNames.length?'Showing '+filterNames.join(' · '):'';
+ const names=[occasionChoice!=='All'?occasionChoice:null,family.value!=='All'?family.value:null,section!=='All'?section:null].filter(Boolean);
+ currentShopFilter.hidden=names.length===0;
+ currentShopFilterText.textContent=names.length?'Showing '+names.join(' · '):'';
  const shown=filtered.slice(0,limit);
  grid.innerHTML=shown.map(p=>`<article class="product-card"><button class="product-preview ${colour(p)}" type="button" data-product="${p.id}" aria-label="Preview ${escapeHTML(niceName(p))} — ${escapeHTML(p.title)}"><img src="${p.image}" alt="${escapeHTML(niceName(p))}: ${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy"><span class="preview-label">Take a closer look <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></button><div class="product-meta"><span>${escapeHTML(p.family)}</span><span class="product-number">${p.id}</span></div><h3><button class="product-name" type="button" data-product="${p.id}">${escapeHTML(p.title)}</button></h3><p class="product-description">${escapeHTML(niceName(p))}</p><p class="card-link">${p.custom?'Custom example · $25 USD':'$5 USD'}</p><a class="card-link" href="${p.url||ETSY}" target="_blank" rel="noopener">${p.custom?'Customize this style':'Shop on Etsy'} ↗</a></article>`).join('');
  count.textContent=`${filtered.length} ${filtered.length===1?'design':'designs'}${filtered.length>limit?` · showing ${shown.length}`:''}`;
@@ -60,6 +60,7 @@ function showBundle(id){
 document.addEventListener('click',event=>{
  const product=event.target.closest('[data-product]');if(product){showProduct(product.dataset.product);return}
  const bundle=event.target.closest('[data-bundle]');if(bundle){showBundle(bundle.dataset.bundle);return}
+ const customizeTile=event.target.closest('[data-customize-tile]');if(customizeTile){document.querySelector('#custom').scrollIntoView({behavior:'smooth',block:'start'});return}
  const occasionTile=event.target.closest('[data-shop-occasion]');if(occasionTile){occasionChoice=occasionTile.dataset.shopOccasion;family.value='All';search.value='';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit();return}
  const styleTile=event.target.closest('[data-shop-style]');if(styleTile){family.value=styleTile.dataset.shopStyle;occasionChoice='All';search.value='';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit();return}
  const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;occasionChoice='All';limit=12;syncShopTiles();document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}

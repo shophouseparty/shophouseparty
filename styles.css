@@ -81,8 +81,16 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
 @media(max-width:1050px){.occasion-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.occasion-tile-art{height:240px}}
 @media(max-width:700px){.occasions-section{padding-top:54px;padding-bottom:46px}.occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.occasion-tile-art{height:190px;padding:13px}.occasion-tile-text{font-size:17px}.style-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}.style-tile-art{height:190px;padding:13px}.style-tile-label{font-size:21px}.styles-section{padding-top:20px;padding-bottom:65px}}
 
-/* V2: legible nav, interactive ribbon and selected-filter label */
+/* V2 locked merchandising — original artwork, no crop/stretch */
 @media(min-width:761px){.site-header nav a{font-size:clamp(13px,1.04vw,16px);font-weight:600;letter-spacing:.012em}.site-header nav{gap:clamp(11px,1.5vw,26px)}}
-.occasion-ribbon button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 5px;border-bottom:2px solid transparent;white-space:nowrap}.occasion-ribbon button:hover,.occasion-ribbon button:focus-visible,.occasion-ribbon button.active{border-bottom-color:var(--pink);color:#fff}
-.current-shop-filter{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);background:var(--cream);padding:14px 18px;margin:-13px 0 28px;font-size:15px}.current-shop-filter[hidden]{display:none}.current-shop-filter button{border:0;background:none;color:var(--red);cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+.occasion-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 16px}
+.occasion-tile-art{height:clamp(220px,22vw,310px);padding:15px;background:#f2d1c5}
+.occasion-tile-art img,.style-tile-art img{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;display:block}
+.customize-occasion-tile .occasion-tile-art{background:#efe8d6}
+.occasion-ribbon button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:6px 5px;border-bottom:2px solid transparent;white-space:nowrap}
+.occasion-ribbon button:hover,.occasion-ribbon button:focus-visible,.occasion-ribbon button.active{border-bottom-color:var(--pink);color:#fff}
+.current-shop-filter{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);background:var(--cream);padding:14px 18px;margin:-13px 0 28px;font-size:15px}
+.current-shop-filter[hidden]{display:none}.current-shop-filter button{border:0;background:none;color:var(--red);cursor:pointer;text-decoration:underline;text-underline-offset:4px;font-size:13px}
+@media(max-width:1050px){.occasion-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.occasion-ribbon{overflow-x:auto;justify-content:flex-start;scrollbar-width:thin}.occasion-ribbon button{flex-shrink:0}.current-shop-filter{font-size:13px}}
+@media(max-width:700px){.occasion-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.occasion-tile-art{height:clamp(185px,49vw,260px);padding:12px}}
