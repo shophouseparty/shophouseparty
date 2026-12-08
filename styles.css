@@ -124,3 +124,9 @@ dialog{width:min(1000px,calc(100% - 36px));max-height:90dvh;background:var(--pap
 #shop .product-purchase .card-link:hover{text-decoration:underline}
 @media(max-width:1050px){#shop .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){#shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:27px}#shop .product-preview{padding:10px!important;aspect-ratio:3/4}#shop .product-info{gap:9px;padding-top:11px}#shop .product-card h3{font-size:clamp(18px,5vw,23px)}#shop .product-price{font-size:13px}#shop .product-purchase .card-link{font-size:12px;white-space:normal}}
+
+/* Approved torn-paper label placement (source PNG uploaded separately). */
+#shop .invitation-edit-label{display:block;width:min(310px,70vw);margin:0 0 22px;line-height:1;transform:rotate(-2deg);transform-origin:left center;text-transform:none;letter-spacing:normal}
+#shop .invitation-edit-label img{display:block;width:100%;height:auto;max-width:100%;object-fit:contain}
+#shop .invitation-edit-label span{font-size:12px;letter-spacing:.13em;text-transform:uppercase}
+@media(max-width:700px){#shop .invitation-edit-label{width:min(235px,65vw);margin-bottom:17px}}
