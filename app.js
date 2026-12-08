@@ -11,10 +11,12 @@ const currentShopFilter=document.querySelector('#current-shop-filter');
 const currentShopFilterText=document.querySelector('#current-shop-filter-text');
 const dialog=document.querySelector('#detail-dialog');
 const dialogContent=document.querySelector('#dialog-content');
-let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFocus=null;
+let products=[],bundles=[],section='All',occasionChoice='All',limit=9,returnFocus=null;
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const productById=id=>products.find(item=>item.id===id);
-const featureOrder=['D08','P01','A05','BD05','M05','G01','DN05','A02','D02','BD03','B01','A03'];
+const featureOrder=['D03','M05','B01','BD01','WP01','DN03','A02','G01','A04','A03'];
+// WP01 has no verified catalogue record or site asset yet; never auto-fill a missing curated slot.
+const initialGalleryLimit=()=>section==='All'&&occasionChoice==='All'&&family.value==='All'&&!search.value.trim()?featureOrder.filter(id=>products.some(p=>p.id===id&&!p.custom)).length:12;
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
 const styleFamilies={'Disco Queen':['House Classics','Sunglasses'],'Vintage':['Classic Vintage'],'Retro':['Retro'],'Wildcard':['Green Ransom Note','Pink Collage','Oxblood Collage','Celestial']};
@@ -63,14 +65,14 @@ document.addEventListener('click',event=>{
  const bundle=event.target.closest('[data-bundle]');if(bundle){showBundle(bundle.dataset.bundle);return}
  const bundleScrollTile=event.target.closest('[data-bundle-scroll]');if(bundleScrollTile){const target=document.querySelector('#featured-wildcard-bundle');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}
  const customizeTile=event.target.closest('[data-customize-tile]');if(customizeTile){document.querySelector('#custom').scrollIntoView({behavior:'smooth',block:'start'});return}
- const occasionTile=event.target.closest('[data-shop-occasion]');if(occasionTile){occasionChoice=occasionTile.dataset.shopOccasion;family.value='All';search.value='';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit();return}
- const styleTile=event.target.closest('[data-shop-style]');if(styleTile){family.value=styleTile.dataset.shopStyle;occasionChoice='All';search.value='';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit();return}
- const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;occasionChoice='All';limit=12;syncShopTiles();document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}
+ const occasionTile=event.target.closest('[data-shop-occasion]');if(occasionTile){occasionChoice=occasionTile.dataset.shopOccasion;family.value='All';search.value='';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit();return}
+ const styleTile=event.target.closest('[data-shop-style]');if(styleTile){family.value=styleTile.dataset.shopStyle;occasionChoice='All';search.value='';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit();return}
+ const tab=event.target.closest('[data-section]');if(tab){section=tab.dataset.section;occasionChoice='All';limit=initialGalleryLimit();syncShopTiles();document.querySelectorAll('[data-section]').forEach(button=>{const active=button===tab;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active))});renderProducts()}
 });
-search.addEventListener('input',()=>{limit=12;renderProducts()});
-family.addEventListener('change',()=>{limit=12;syncShopTiles();renderProducts()});
+search.addEventListener('input',()=>{limit=initialGalleryLimit();renderProducts()});
+family.addEventListener('change',()=>{limit=initialGalleryLimit();syncShopTiles();renderProducts()});
 more.addEventListener('click',()=>{const previous=grid.children.length;limit+=12;renderProducts();grid.children[previous]?.querySelector('button')?.focus({preventScroll:true})});
-document.querySelector('#clear-current-filter').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';clearSectionTabs();limit=12;syncShopTiles();renderProducts();goToInvitationEdit()});
+document.querySelector('#clear-current-filter').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit()});
 document.querySelector('#reset-filters').addEventListener('click',()=>{search.value='';family.value='All';occasionChoice='All';syncShopTiles();document.querySelector('[data-section="All"]').click();search.focus()});
 dialog.querySelector('.dialog-close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog){const rect=dialog.getBoundingClientRect();if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close()}});
@@ -81,6 +83,7 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menuButton.
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&nav.classList.contains('open')){menuButton.click();menuButton.focus()}});
 fetch('catalog.json').then(response=>{if(!response.ok)throw new Error('Catalogue unavailable');return response.json()}).then(data=>{
  products=data.products.sort((a,b)=>{const ai=featureOrder.indexOf(a.id),bi=featureOrder.indexOf(b.id);return (ai<0?100:ai)-(bi<0?100:bi)});bundles=data.bundles;
+ limit=initialGalleryLimit();
  family.innerHTML='<option value="All">All styles</option>'+Object.keys(styleFamilies).map(f=>`<option value="${escapeHTML(f)}">${escapeHTML(f)}</option>`).join('');
  renderProducts();renderBundles();
 }).catch(()=>{count.textContent='The catalogue could not load.';grid.innerHTML=`<p>Please refresh to try again, or <a href="${ETSY}">explore the invitations on Etsy</a>.</p>`;more.hidden=true});
