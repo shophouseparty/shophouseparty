@@ -1,0 +1,205 @@
+{
+  "reviewOnly": true,
+  "source": "HOUSEPARTY December 10 definitive 43-file handoff",
+  "catalogOriginalStandard": 52,
+  "approvedMapped": 38,
+  "blocked": 14,
+  "customRecordCount": 4,
+  "approvedUnmapped": 5,
+  "retroSourceQaHold": 11,
+  "exceptions": [
+    {
+      "id": "BD02",
+      "state": "PENDING_CLEAN_3X4_APPROVAL",
+      "preview": "assets/bd02.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND01",
+        "BND07"
+      ]
+    },
+    {
+      "id": "DN01",
+      "state": "PENDING_CREATIVE_APPROVAL",
+      "preview": "assets/dn01.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "D02",
+      "state": "PENDING_CLEAN_3X4_APPROVAL",
+      "preview": "assets/d02.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND04",
+        "BND07"
+      ]
+    },
+    {
+      "id": "D04",
+      "state": "PENDING_CREATIVE_APPROVAL",
+      "preview": "assets/d04.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "D05",
+      "state": "RETIRED_FOUNDER_FINAL",
+      "preview": "assets/d05.jpeg",
+      "action": "PROPOSE_UNPUBLISH_AFTER_FOUNDER_APPROVAL",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "D06",
+      "state": "PENDING_CREATIVE_APPROVAL",
+      "preview": "assets/d06.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND05",
+        "BND06",
+        "BND07"
+      ]
+    },
+    {
+      "id": "D11",
+      "state": "ARCHIVED",
+      "preview": "assets/d11.jpeg",
+      "action": "PROPOSE_UNPUBLISH_AFTER_FOUNDER_APPROVAL",
+      "bundleReferences": [
+        "BND03",
+        "BND06",
+        "BND07"
+      ]
+    },
+    {
+      "id": "D12",
+      "state": "REJECTED",
+      "preview": "assets/d12.jpeg",
+      "action": "PROPOSE_UNPUBLISH_AFTER_FOUNDER_APPROVAL",
+      "bundleReferences": [
+        "BND03",
+        "BND07"
+      ]
+    },
+    {
+      "id": "G04",
+      "state": "RETIRED_FOUNDER_FINAL",
+      "preview": "assets/g04.jpeg",
+      "action": "PROPOSE_UNPUBLISH_AFTER_FOUNDER_APPROVAL",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "M01",
+      "state": "REJECTED",
+      "preview": "assets/m01.jpeg",
+      "action": "PROPOSE_UNPUBLISH_AFTER_FOUNDER_APPROVAL",
+      "bundleReferences": [
+        "BND04",
+        "BND07"
+      ]
+    },
+    {
+      "id": "M02",
+      "state": "PENDING_CREATIVE_APPROVAL",
+      "preview": "assets/m02.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "A04",
+      "state": "PENDING_CREATIVE_APPROVAL",
+      "preview": "assets/a04.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "P02",
+      "state": "PENDING_CREATIVE_APPROVAL",
+      "preview": "assets/p02.jpeg",
+      "action": "FLAG_PENDING_CREATIVE",
+      "bundleReferences": [
+        "BND07"
+      ]
+    },
+    {
+      "id": "P03",
+      "state": "RETIRED_FOUNDER_FINAL",
+      "preview": "assets/p03.jpeg",
+      "action": "PROPOSE_UNPUBLISH_AFTER_FOUNDER_APPROVAL",
+      "bundleReferences": [
+        "BND07"
+      ]
+    }
+  ],
+  "hiddenBundleIds": [
+    {
+      "id": "BND01",
+      "blockedIds": [
+        "BD02"
+      ]
+    },
+    {
+      "id": "BND03",
+      "blockedIds": [
+        "D11",
+        "D12"
+      ]
+    },
+    {
+      "id": "BND04",
+      "blockedIds": [
+        "D02",
+        "M01"
+      ]
+    },
+    {
+      "id": "BND05",
+      "blockedIds": [
+        "D06"
+      ]
+    },
+    {
+      "id": "BND06",
+      "blockedIds": [
+        "D11",
+        "D06"
+      ]
+    },
+    {
+      "id": "BND07",
+      "blockedIds": [
+        "BD02",
+        "DN01",
+        "D02",
+        "D04",
+        "D05",
+        "D06",
+        "D11",
+        "D12",
+        "G04",
+        "M01",
+        "M02",
+        "A04",
+        "P02",
+        "P03"
+      ]
+    }
+  ],
+  "eligibleBundleIds": [
+    "BND02"
+  ],
+  "originalSource": "main catalog.json",
+  "productionUnchanged": true
+}
