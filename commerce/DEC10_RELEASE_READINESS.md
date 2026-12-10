@@ -45,6 +45,14 @@
 - Custom $25/$45 services and 5 unmapped creatives intentionally not routed to instant PNG fulfillment. User intake, review/turnaround, and manual delivery need separate QA.
 - Stripe webhook verification, idempotent transactional ledger, customer email provider + secure recovery, live tax/registration decisions and live activation are not complete. These remain production blockers.
 
+## D03 visual QA hold — December 10 founder feedback
+
+- Stripe confirms the D03 $5 **sandbox** Checkout Session was completed and paid with the correct approved D03 SHA-256 metadata.
+- The customer-provided 1080x1440 downloaded D03 PNG was independently compared against the exact D03 founder-approved source from the definitive Dec10 ZIP. Although the chat upload was re-encoded (RGB source versus RGBA upload; byte hashes differ), **every single pixel matches exactly**.
+- Founder reported that the D03 artwork **looks bad**. Comparing its 3:4 download with existing 9:16 site preview indicates a visually much tighter crop/reflow; headline, glass/face and bottom typography have noticeably less breathing room.
+- Thus the checkout/asset-binding worked, but **D03 is placed on FOUNDER_VISUAL_REVIEW_HOLD for any live product or migration approval**. Do not alter the PNG or silently substitute an older export. Creative Studio should review both variants and provide new explicit founder approval only if a corrected customer version is supplied.
+- The recorded D03 file SHA remains the authentic Dec10 source. All other 42 approved files retain their original status. No production changes are authorized.
+
 ## Required founder review
 
 1. Review https://deploy-preview-9--shophouseparty.netlify.app/ for catalog curation, category labels and visual substitutes.
