@@ -96,9 +96,15 @@ async function auditAll(){
   els.auditStatus.textContent='Private SHA-256 read-back: '+passed+' / 43 verified; '+missed+' not confirmed.';
   render();
  }
- els.auditStatus.textContent=passed===43?'PASS · 43 / 43 exact approved PNGs confirmed in private Netlify storage. A01/D03 sandbox testing may begin.':'HOLD · '+passed+' / 43 read-back PASS, '+missed+' missing or unverified. No checkout should be enabled for missing assets.';
+ const complete=passed===43;
+ els.auditStatus.textContent=complete?'PASS · 43 / 43 exact approved PNGs confirmed in private Netlify storage. A01/D03 sandbox testing may begin.':'HOLD · '+passed+' / 43 read-back PASS, '+missed+' missing or unverified. No checkout should be enabled for missing assets.';
+ // The per-file read-back is authoritative; don't display an earlier upload-attempt counter.
+ els.progress.value=passed;
+ updateStatus(complete?'43 / 43 approved PNGs securely staged and checksum-verified. No further upload needed.':passed+' / 43 approved PNGs currently verified in storage; '+missed+' require attention.');
+ els.button.textContent=complete?'All 43 approved files verified':'Verify & stage approved artwork';
+ els.button.disabled=complete;
  els.verifyButton.disabled=false;
- return passed===43;
+ return complete;
 }
 els.verifyButton.addEventListener('click',auditAll);
 els.button.addEventListener('click',async()=>{
@@ -133,8 +139,8 @@ els.button.addEventListener('click',async()=>{
     els.progress.value=verified+failed.length;render();
    }
   }
-  updateStatus(verified+' / 43 files verified in private staging.'+(failed.length?' '+failed.length+' require attention.':' All exact approved files are intact.'));
-  if(failed.length)console.warn('Staging exceptions',failed);
+  updateStatus('Upload attempt finished. Checking current private storage against all 43 approved checksums…');
+  if(failed.length)console.warn('Upload-attempt exceptions; read-back audit determines final storage readiness',failed);
   await auditAll();
  }catch(err){updateStatus('Import halted: '+err.message)}
  finally{els.button.disabled=false}
