@@ -1,4 +1,7 @@
 // Founder-final December 10, preview sandbox only. No live or direct A01 replacement.
+// Tax/merchant-of-record decision for production is still pending. Disable Managed Payments
+// explicitly ONLY in this sandbox QA path; the D03 test product lacks the tax code required by
+// account-default Managed Payments. Live checkout MUST choose tax/MOR mode explicitly.
 import {getStore} from '@netlify/blobs';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {DEC10_BY_SKU} from './_lib/dec10-manifest.mjs';
@@ -26,7 +29,7 @@ export default async(request,context)=>{
   const bytes=await store.get(artwork.privateKey,{type:'arrayBuffer'});
   if(!bytes||!exactAsset(Buffer.from(bytes),artwork))return response(409,{error:'Approved customer file has not been verified in private staging'});
   const params=new URLSearchParams({
-   mode:'payment','line_items[0][price]':price.stripePriceId,'line_items[0][quantity]':'1',
+   mode:'payment','managed_payments[enabled]':'false','line_items[0][price]':price.stripePriceId,'line_items[0][quantity]':'1',
    client_reference_id:sku,'metadata[website_product_id]':sku,
    'metadata[creative_artwork_id]':price.creativeId,
    'metadata[dec10_asset_sha256]':artwork.sha256,
@@ -35,7 +38,12 @@ export default async(request,context)=>{
   });
   const res=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/x-www-form-urlencoded'},body:params.toString()});
   const body=await res.json();
-  if(!res.ok||typeof body.url!=='string'||!body.url.startsWith('https://checkout.stripe.com/'))return response(502,{error:'Stripe sandbox Checkout could not start'});
+  if(!res.ok||typeof body.url!=='string'||!body.url.startsWith('https://checkout.stripe.com/')){
+   // Preview-only diagnostic: never expose request headers, keys, or customer data.
+   const issue=body?.error;
+   console.warn('DEC10 Stripe Checkout rejected', {status:res.status,code:issue?.code||'unknown',param:issue?.param||null,type:issue?.type||'unknown'});
+   return response(502,{error:'Stripe sandbox Checkout could not start',diagnosticCode:typeof issue?.code==='string'?issue.code:'stripe_request_failed'});
+  }
   return response(200,{url:body.url,sku});
  }catch(e){console.error('DEC10 checkout unavailable',e?.name);return response(503,{error:'Unable to launch sandbox checkout'})}
 };
