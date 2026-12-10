@@ -51,7 +51,7 @@ export default async(request,context)=>{
    const priorError=valid(Buffer.from(previous),file);
    return response(priorError?409:200,priorError?{error:'Staged key already occupied: no overwrite performed'}:{assetCode:file.assetCode,staged:true,verified:true,alreadyStored:true,sha256:file.sha256});
   }
-  const saved=await store.set(file.privateKey,bytes,{onlyIfNew:true});
+  const saved=await store.set(file.privateKey,new Blob([bytes],{type:'image/png'}),{onlyIfNew:true});
   if(!saved.modified)return response(409,{error:'Concurrent upload conflict'});
   const check=await store.get(file.privateKey,{type:'arrayBuffer'});
   if(!check||valid(Buffer.from(check),file))return response(503,{error:'Stored file failed readback hash verification'});
