@@ -1,7 +1,7 @@
 # HOUSEPARTY | December 10 definitive 43-asset migration — review-only readiness report
 **Date:** December 10, 2026  
 **Source authority:** HOUSEPARTY_WEBSITE_STUDIO_SINGLE_FINAL_HANDOFF_43_APPROVED_2026-12-10.zip  
-**Decision:** **NO GO FOR PRODUCTION** — creative-file integrity passed; private upload, complete SKU pricing, paid download verification, Retro provenance, and operations remain incomplete.
+**Decision:** **NO GO FOR PRODUCTION** — creative-file integrity and private staging passed; complete SKU pricing, paid attachment download verification, Retro provenance, and live commerce operations remain incomplete.
 **Draft PR:** https://github.com/shophouseparty/shophouseparty/pull/9  
 **Netlify preview:** https://deploy-preview-9--shophouseparty.netlify.app/  
 **Owner-only archive importer:** https://deploy-preview-9--shophouseparty.netlify.app/dec10-admin-import.html  
@@ -37,10 +37,10 @@
 
 ## Payment-to-download status
 
-- Existing prior A01 *old-file* sandbox baseline passed previously. Sandbox audit at the time of this report shows **2 paid A01 sessions** and **0 paid Dec10-tagged sessions**. **That does not test the corrected A01 image.**
+- Existing prior A01 *old-file* sandbox baseline passed previously. **New December 10 A01 corrected-file sandbox paid session PASS:** Stripe confirms a completed $5 payment with approved Dec10 A01 hash `b697f42b...`, and Netlify returned purchaser-entitled inline image preview HTTP 200. This verifies payment, SKU metadata, and on-page preview, **not a confirmed file saved by a customer**.
 - Added separate Dec10 A01 new-file and D03 sandbox test flows, with a $5 sandbox Stripe price for each, SHA-gated Checkout, checked paid status, price/product matching, SKU metadata, exact entitlement and protected download.
-- The founder's 43/43 successful private read-back clears the file-availability prerequisite for these two sandbox flows. A separately paid A01/D03 sandbox Checkout and exact download still must be performed; no completed Dec10 payment has been observed.
-- **New Dec10 purchase/download tests: 0/38 PASS.** No new paid Checkout Session, no delivery verification on iOS/Android, no email recovery QA performed.
+- The founder's 43/43 private read-back clears file-availability for testing. New A01 paid and authorized image preview passed; its separate attachment/save test awaits confirmation. D03 attempted Checkout twice and returned 502 because account-default Stripe Managed Payments requires a product tax code not yet configured for D03. Reproduced Stripe's exact error using connected sandbox API. A test session **successfully created** after passing `managed_payments[enabled]=false`; this sandbox-only remedy was committed to the Dec10 preview and verified deployed. No live Managed Payments or tax settings changed. D03 paid purchase/download still awaits retest.
+- **New Dec10 fully completed purchase-to-saved-file tests: 0/38 independently confirmed.** A01 has a verified paid session and HTTP 200 authorized PNG preview; attachment download/save needs confirmation. D03 has an open/unpaid API-created sandbox session for diagnostics and must be tested in the website after the preview fix. iOS/Android share display and email recovery remain untested.
 - Other 36 mapped SKUs have no enabled December sandbox price mappings: 25 non-Retro + 11 Retro hold. Their checkout is blocked.
 - Custom $25/$45 services and 5 unmapped creatives intentionally not routed to instant PNG fulfillment. User intake, review/turnaround, and manual delivery need separate QA.
 - Stripe webhook verification, idempotent transactional ledger, customer email provider + secure recovery, live tax/registration decisions and live activation are not complete. These remain production blockers.
@@ -50,7 +50,7 @@
 1. Review https://deploy-preview-9--shophouseparty.netlify.app/ for catalog curation, category labels and visual substitutes.
 2. Review Pink Collage placement as distinct fifth approved collection and whether BND02 alone should be merchandised during launch.
 3. Confirm creative holds/exclusions and source QA resolution for 11 Retro designs.
-4. Use owner-only importer to stage the exact final ZIP, then retest A01 corrected and D03 using sandbox test page, plus all remaining approved SKUs once prices and files are cleared.
+4. **Artwork already staged (43/43 PASS).** Confirm A01 attachment download and redo the D03 sandbox purchase from the review test page after the Managed Payments fix. Extend all other approved SKUs only after price mapping and hold clearance.
 5. Approve compliant live-commerce operations/tax and final product price/checkout flow before any production authorization.
 
 ## Release and rollback safeguards
