@@ -30,6 +30,8 @@ th{font-size:10px;text-transform:uppercase;letter-spacing:.07em}
 <button type="button" id="import">Verify &amp; stage approved artwork</button>
 <p id="status" aria-live="polite" role="status">Checking private staging storage…</p>
 <progress id="progress" max="43" value="0" style="width:100%"></progress>
+<p><button type="button" id="verify-all">Read back &amp; verify all 43 staged PNGs</button></p>
+<p id="audit-status" aria-live="polite" role="status">Ready for a private SHA-256 read-back audit.</p>
 <p class="review-note">This can run as one batch. Keep this tab open until all 43 rows have completed. Existing exact files are never overwritten. Failures are reported per SKU and can be retried.</p></section>
 <section class="panel"><h2>Approval is not checkout permission.</h2>
 <p>38 approved files map to existing catalog SKUs; 5 are approved but unmapped. Retro's 11 PNGs remain on independent source-fidelity QA hold. Those 16 items cannot become Stripe-saleable from this staging action.</p>
@@ -40,7 +42,7 @@ th{font-size:10px;text-transform:uppercase;letter-spacing:.07em}
 'use strict';
 const endpoint='/.netlify/functions/dec10-asset-intake';
 let manifest=null, entries=[],statuses=new Map();
-const els={archive:document.getElementById('archive'),button:document.getElementById('import'),status:document.getElementById('status'),progress:document.getElementById('progress'),tbody:document.getElementById('results')};
+const els={archive:document.getElementById('archive'),button:document.getElementById('import'),status:document.getElementById('status'),progress:document.getElementById('progress'),tbody:document.getElementById('results'),verifyButton:document.getElementById('verify-all'),auditStatus:document.getElementById('audit-status')};
 const updateStatus=msg=>{els.status.textContent=msg};
 function render(){
  els.tbody.replaceChildren();
@@ -63,8 +65,42 @@ async function load(){
  if(!state.ok)throw Error('Private Netlify owner authentication required before staging');
  const data=await state.json();
  for(const item of data.assets||[])statuses.set(item.assetCode,item.staged?'Uploaded (recheck on import)':'Not staged');
- render();updateStatus((data.staged||0)+' / 43 files already staged. Ready to import the exact handoff ZIP.');
+ render();updateStatus((data.staged||0)+' / 43 files currently present in private staging.');
+ if(data.staged===43){void auditAll()}
+ else els.auditStatus.textContent='The private store lists '+(data.staged||0)+'/43 files. Choose the final ZIP and import if that count is incomplete.';
 }
+async function auditAll(){
+ if(!entries.length)return;
+ els.verifyButton.disabled=true;
+ let passed=0,missed=0;
+ els.auditStatus.textContent='Reading private PNGs back and verifying SHA-256 (0 / 43)…';
+ // Small batches avoid flooding Netlify and keep the owner review responsive.
+ for(let i=0;i<entries.length;i+=4){
+  const group=entries.slice(i,i+4);
+  await Promise.all(group.map(async entry=>{
+   try{
+    const r=await fetch(endpoint+'?asset='+encodeURIComponent(entry.assetCode),{credentials:'same-origin',cache:'no-store'});
+    const data=await r.json();
+    if(!r.ok||!data.verified||data.sha256!==entry.sha256){
+     missed++;
+     statuses.set(entry.assetCode,data.staged?'FAILED integrity or access':'Missing in private staging');
+    }else{
+     passed++;
+     statuses.set(entry.assetCode,'PASS · private SHA-256 read-back');
+    }
+   }catch(err){
+    missed++;
+    statuses.set(entry.assetCode,'Read-back unavailable');
+   }
+  }));
+  els.auditStatus.textContent='Private SHA-256 read-back: '+passed+' / 43 verified; '+missed+' not confirmed.';
+  render();
+ }
+ els.auditStatus.textContent=passed===43?'PASS · 43 / 43 exact approved PNGs confirmed in private Netlify storage. A01/D03 sandbox testing may begin.':'HOLD · '+passed+' / 43 read-back PASS, '+missed+' missing or unverified. No checkout should be enabled for missing assets.';
+ els.verifyButton.disabled=false;
+ return passed===43;
+}
+els.verifyButton.addEventListener('click',auditAll);
 els.button.addEventListener('click',async()=>{
  const file=els.archive.files?.[0];
  if(!file){updateStatus('Choose the final December 10 handoff ZIP first.');return}
@@ -99,6 +135,7 @@ els.button.addEventListener('click',async()=>{
   }
   updateStatus(verified+' / 43 files verified in private staging.'+(failed.length?' '+failed.length+' require attention.':' All exact approved files are intact.'));
   if(failed.length)console.warn('Staging exceptions',failed);
+  await auditAll();
  }catch(err){updateStatus('Import halted: '+err.message)}
  finally{els.button.disabled=false}
 });
