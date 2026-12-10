@@ -33,13 +33,13 @@
 - Built owner-only Dec10 ZIP importer and immutable SHA allowlist, using exact nested ZIP filenames and exact approved bytes.
 - Import destination is **houseparty-stripe-dec10-staging** (dedicated private Netlify Blobs store, distinct from the working A01 store).
 - Backend checks exact byte count, PNG IHDR dimensions, SHA-256, no overwrite and read-back hash; no public asset URLs.
-- **No final Dec10 PNGs have been confirmed uploaded to the new private store. 43/43 original archive verification is NOT a claim of Netlify storage verification.** One authenticated founder action to select the original ZIP is required before end-to-end checks.
+- **Dec 10 founder read-back screenshot: PASS — 43/43 exact approved PNGs confirmed in private Netlify storage**, each file returned a matching approved SHA-256 via the owner-only staging verification. This supersedes the prior "not confirmed uploaded" note. The screenshot also showed a stale 0/43 upload-attempt counter; the preview UI has been patched so a successful read-back is authoritative. This is a storage integrity milestone, NOT a Stripe payment/download pass.
 
 ## Payment-to-download status
 
 - Existing prior A01 *old-file* sandbox baseline passed previously. Sandbox audit at the time of this report shows **2 paid A01 sessions** and **0 paid Dec10-tagged sessions**. **That does not test the corrected A01 image.**
 - Added separate Dec10 A01 new-file and D03 sandbox test flows, with a $5 sandbox Stripe price for each, SHA-gated Checkout, checked paid status, price/product matching, SKU metadata, exact entitlement and protected download.
-- These new flows cannot start checkout until matching approved buyer PNG is read back from Dec10 private staging.
+- The founder's 43/43 successful private read-back clears the file-availability prerequisite for these two sandbox flows. A separately paid A01/D03 sandbox Checkout and exact download still must be performed; no completed Dec10 payment has been observed.
 - **New Dec10 purchase/download tests: 0/38 PASS.** No new paid Checkout Session, no delivery verification on iOS/Android, no email recovery QA performed.
 - Other 36 mapped SKUs have no enabled December sandbox price mappings: 25 non-Retro + 11 Retro hold. Their checkout is blocked.
 - Custom $25/$45 services and 5 unmapped creatives intentionally not routed to instant PNG fulfillment. User intake, review/turnaround, and manual delivery need separate QA.
