@@ -1,0 +1,65 @@
+# HOUSEPARTY | December 10 definitive 43-asset migration — review-only readiness report
+**Date:** December 10, 2026  
+**Source authority:** HOUSEPARTY_WEBSITE_STUDIO_SINGLE_FINAL_HANDOFF_43_APPROVED_2026-12-10.zip  
+**Decision:** **NO GO FOR PRODUCTION** — creative-file integrity passed; private upload, complete SKU pricing, paid download verification, Retro provenance, and operations remain incomplete.
+**Draft PR:** https://github.com/shophouseparty/shophouseparty/pull/9  
+**Netlify preview:** https://deploy-preview-9--shophouseparty.netlify.app/  
+**Owner-only archive importer:** https://deploy-preview-9--shophouseparty.netlify.app/dec10-admin-import.html  
+**Separate sandbox checkout tests:** https://deploy-preview-9--shophouseparty.netlify.app/dec10-test-checkout.html  
+
+## Source verification
+
+- 43/43 approved PNG files passed independent PNG signature, byte length, exact 3:4 dimensions, and SHA-256 verification.
+- 23/23 files tracked in PACKAGE_FILES_SHA256.csv passed full-size and checksum verification.
+- Collections: Disco Queen 7, Vintage 9, Retro 11, Wildcard 9, Pink Collage 7.
+- 38 source-verified existing standard SKU mappings, 5 approved but unmapped creative designs.
+- 14 existing standard catalog SKUs excluded or on hold: BD02, DN01, D02, D04, D05, D06, D11, D12, G04, M01, M02, A04, P02, P03.
+- Exclusion detail: P03/D05/G04 removed by final Wildcard founder decision; D11 archived; D12/M01 rejected; 8 others awaiting final approved 3:4.
+- **Retro 11 are creative approved and hash-verified, but still blocked for source-fidelity release QA.**
+- Source-specific final replacements: BD01 => ef680e0e2863deb75233bdca6b34f5b4ef665bcb33b90546f30cb52cc489c0f1; G01 => 2910e58104a9e4d3942778ce60d49170faaee3e685400c693afb3744cea91887. Both exact 1086x1448 PNGs visually inspected with the small Invitation by HOUSEPARTY logo in right-side negative space, original title clear.
+- All 43 buyer files remain private: no PNGs committed to git or public /assets, no transformation performed.
+
+## Proposed review-branch catalog
+
+- Draft review catalog.json includes **38 approved mapped** $5 standard records plus **4 custom-marked records**; live main remains all 52 standard + 4 custom and existing Etsy links.
+- Five approved unmapped concepts intentionally NOT saleable: A01-R (Recover), PG01 (Pregame), Pink Collage Games, Girls Night and Pregame.
+- New catalog entries annotate exact approved collection, SHA-256, dimensions, and release gate. No Stripe checkout enabled by creative approval alone.
+- New collection filtering uses final approvedCollection, not legacy family. Pink Collage is a separate filter option in preview; fifth public style tile/navigation position remains founder decision.
+- Featured gallery replacement proposals G04 -> G02, M01 -> M07, A04 -> A02; hero BD02 -> BD01; Drinks occasion tile D11 -> D13; Vintage style tile A04 -> P08; outdated D06 bundle teaser replaced. No artwork modified.
+- Bundles in source are preserved but proposal shows only BND02 Pink Collage. Six of seven current bundles reference one or more blocked SKUs: BND01, BND03, BND04, BND05, BND06, BND07. No bundle has automatic ZIP entitlement or Stripe activation yet.
+
+## Private staging status
+
+- Built owner-only Dec10 ZIP importer and immutable SHA allowlist, using exact nested ZIP filenames and exact approved bytes.
+- Import destination is **houseparty-stripe-dec10-staging** (dedicated private Netlify Blobs store, distinct from the working A01 store).
+- Backend checks exact byte count, PNG IHDR dimensions, SHA-256, no overwrite and read-back hash; no public asset URLs.
+- **No final Dec10 PNGs have been confirmed uploaded to the new private store. 43/43 original archive verification is NOT a claim of Netlify storage verification.** One authenticated founder action to select the original ZIP is required before end-to-end checks.
+
+## Payment-to-download status
+
+- Existing prior A01 *old-file* sandbox baseline passed previously. Sandbox audit at the time of this report shows **2 paid A01 sessions** and **0 paid Dec10-tagged sessions**. **That does not test the corrected A01 image.**
+- Added separate Dec10 A01 new-file and D03 sandbox test flows, with a $5 sandbox Stripe price for each, SHA-gated Checkout, checked paid status, price/product matching, SKU metadata, exact entitlement and protected download.
+- These new flows cannot start checkout until matching approved buyer PNG is read back from Dec10 private staging.
+- **New Dec10 purchase/download tests: 0/38 PASS.** No new paid Checkout Session, no delivery verification on iOS/Android, no email recovery QA performed.
+- Other 36 mapped SKUs have no enabled December sandbox price mappings: 25 non-Retro + 11 Retro hold. Their checkout is blocked.
+- Custom $25/$45 services and 5 unmapped creatives intentionally not routed to instant PNG fulfillment. User intake, review/turnaround, and manual delivery need separate QA.
+- Stripe webhook verification, idempotent transactional ledger, customer email provider + secure recovery, live tax/registration decisions and live activation are not complete. These remain production blockers.
+
+## Required founder review
+
+1. Review https://deploy-preview-9--shophouseparty.netlify.app/ for catalog curation, category labels and visual substitutes.
+2. Review Pink Collage placement as distinct fifth approved collection and whether BND02 alone should be merchandised during launch.
+3. Confirm creative holds/exclusions and source QA resolution for 11 Retro designs.
+4. Use owner-only importer to stage the exact final ZIP, then retest A01 corrected and D03 using sandbox test page, plus all remaining approved SKUs once prices and files are cleared.
+5. Approve compliant live-commerce operations/tax and final product price/checkout flow before any production authorization.
+
+## Release and rollback safeguards
+
+- Baseline GitHub main commit before this PR: 7206c16686ab65eea07f7ad73a442f9ab7e3a5b7.
+- Baseline Netlify published deploy before this PR: 6b176ab573c5ef64646aedf0.
+- Current draft branch review/stripe-dec10-43-catalog is **not merged** and the Netlify deploy is review-only. No DNS changes, live product unpublishing, production Stripe activation or customer download replacements.
+- Prior working A01 customer file remains untouched at its original private path/checksum, and A01 Dec10 replacement uses a separate immutable staging key.
+- Before future cutover: snapshot main and approved private asset keys; check full order/returns/fulfillment, preview signoff, deploy once, monitor live test purchase.
+- If defects after authorized cutover: stop newly affected checkouts, restore prior Netlify production deploy / revert PR merge, restore last known-good manifest/entitlement and verify prior A01 download, retain order logs for refunds/support. Do not delete source originals or overwrite verified buyer PNGs.
+
+**NO GO until explicit founder publication approval and all applicable acceptance tests are green.**
