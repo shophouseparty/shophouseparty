@@ -21,9 +21,10 @@ const featureOrder=['D03','G02','BD01','M05','B01','M07','P08','A03','G01','M08'
 const initialGalleryLimit=()=>section==='All'&&occasionChoice==='All'&&family.value==='All'&&!search.value.trim()?featureOrder.filter(id=>products.some(p=>p.id===id&&!p.custom)).length:12;
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
-const styleFamilies={'Disco Queen':['House Classics','Sunglasses'],'Vintage':['Classic Vintage'],'Retro':['Retro'],'Wildcard':['Green Ransom Note','Pink Collage','Oxblood Collage','Celestial']};
+// Final December 10 creative-collection identity overrides obsolete legacy catalog family labels.
+const styleFamilies={'Disco Queen':[],'Vintage':[],'Retro':[],'Wildcard':[],'Pink Collage':[]};
 const occasionGroups={'Party':['Party'],'Pizza':['Pizza'],'Birthday':['Birthday'],'Drinks':['Drinks'],'Movies':['Movies'],'Games':['Games'],'Dinner':['Dinner']};
-const matchesStyle=(product,style)=>style==='All'||(styleFamilies[style]||[]).includes(product.family);
+const matchesStyle=(product,style)=>style==='All'||product.approvedCollection===style;
 const matchesOccasion=(product,occasion)=>occasion==='All'||(occasionGroups[occasion]||[]).includes(product.occasion);
 function syncShopTiles(){document.querySelectorAll('[data-shop-occasion]').forEach(btn=>{const active=btn.dataset.shopOccasion===occasionChoice;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});document.querySelectorAll('[data-shop-style]').forEach(btn=>{const active=btn.dataset.shopStyle===family.value;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
 function clearSectionTabs(){section='All';document.querySelectorAll('[data-section]').forEach(btn=>{const active=btn.dataset.section==='All';btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))})}
@@ -31,7 +32,7 @@ function goToInvitationEdit(){document.querySelector('#shop').scrollIntoView({be
 const colour=p=>p.family==='Pink Collage'?'pink':p.family==='Classic Vintage'?'blue':p.family==='Oxblood Collage'?'red':'green';
 function filteredInvitations(){
  const query=search.value.trim().toLowerCase();
- return products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
+ return products.filter(p=>!p.custom&&(section==='All'||p.section===section)&&matchesOccasion(p,occasionChoice)&&matchesStyle(p,family.value)&&[p.name,p.title,p.family,p.approvedCollection,p.occasion,p.section,niceName(p)].join(' ').toLowerCase().includes(query));
 }
 function renderProducts(){
  const filtered=filteredInvitations();
