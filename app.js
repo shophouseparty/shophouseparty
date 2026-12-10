@@ -16,8 +16,8 @@ let products=[],bundles=[],section='All',occasionChoice='All',limit=12,returnFoc
 let previewIds=[],activeBundleIds=[];
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const productById=id=>products.find(item=>item.id===id);
-const featureOrder=['D03','G04','BD01','M05','B01','M01','P08','A03','G01','M08','DN03','A04'];
-// M01 is the approved sixth featured product; its artwork and Etsy destination are preserved from the catalogue.
+const featureOrder=['D03','G02','BD01','M05','B01','M07','P08','A03','G01','M08','DN03','A02'];
+// December 10 founder-approved source: G04, M01 and A04 are excluded; review-only safe gallery substitutions G02, M07 and A02.
 const initialGalleryLimit=()=>section==='All'&&occasionChoice==='All'&&family.value==='All'&&!search.value.trim()?featureOrder.filter(id=>products.some(p=>p.id===id&&!p.custom)).length:12;
 const prettyNames={D08:'Pink Cocktail Collage',P01:'Pizza Eyes',A05:'Pink Disco Collage',BD05:'Pink Birthday Collage',DN05:'Pink Dinner Collage',M05:'Retro Popcorn Balcony',A02:'Green Ransom Note',BD01:'Disco Birthday',D02:'Orange Twist Eyes',D03:'Lime Cocktail Eyes',A01:'Disco Ball Eyes'};
 const niceName=p=>prettyNames[p.id]||p.name;
@@ -47,7 +47,7 @@ function renderProducts(){
  empty.hidden=filtered.length!==0;
 }
 function renderBundles(){
- const ordered=[...bundles].sort((a,b)=>(a.id==='BND02'?-1:b.id==='BND02'?1:0));
+ // Do not feature a bundle when any component is absent from the approved review catalog.\n const ordered=bundles.filter(b=>b.ids.every(id=>productById(id))).sort((a,b)=>(a.id==='BND02'?-1:b.id==='BND02'?1:0));
  bundleGrid.innerHTML=ordered.map(b=>{
   const heroIds=b.id==='BND07'?['D08','P01','BD03','G01','B01','M01','A02','DN05']:b.ids.slice(0,3);
   return `<article class="bundle-card" ${b.id==='BND05'?'id="featured-wildcard-bundle" tabindex="-1"':''}><button type="button" data-bundle="${b.id}" aria-label="Explore ${escapeHTML(b.name)}, ${b.ids.length} designs"><div class="bundle-art">${heroIds.map(id=>{const p=productById(id);return `<img src="${p.image}" alt="${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}" loading="lazy">`}).join('')}<span class="bundle-count">${b.ids.length} designs in the collection</span></div><div><h3>${escapeHTML(b.name)} <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span></h3><p>${escapeHTML(b.line)}</p><p>${b.ids.length} invitations · ${b.formats} · $${b.price} USD</p>${b.id==='BND07'?`<span class="bundle-cta">Explore all ${b.ids.length} designs</span>`:''}</div></button><a class="card-link" href="${b.url}" target="_blank" rel="noopener">${b.url===ETSY?'Explore the Etsy shop':'Shop bundle on Etsy'}</a></article>`;
@@ -67,7 +67,7 @@ function showProduct(id,navigating=false){
  dialog.dataset.productPreview='true';
  dialog.dataset.currentProduct=id;
  dialogPurchaseLink.href=p.url||ETSY;
- openDialog(`<div class="product-detail"><div class="detail-art"><img src="${p.image}" alt="${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}">${nav}</div><div class="detail-copy"><p class="eyebrow">Ready to send · $5</p><h2 id="dialog-title">${escapeHTML(p.title)}</h2><p class="detail-text">A very good excuse to come over.<br>Drop the invite into the group chat. Add the where and when in your message. Let your friends take it from there.</p><div class="detail-specs">Finished digital artwork · No physical item<br>No editing or Canva account needed</div><a class="button dark" href="${p.url||ETSY}" target="_blank" rel="noopener">Explore on Etsy <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a><p class="detail-note">Opens the HOUSEPARTY shop. See Etsy for current availability, pricing and included files. This is a preview of the artwork.</p></div></div>`,!navigating);
+ openDialog(`<div class="product-detail"><div class="detail-art"><img src="${p.image}" alt="${escapeHTML(p.title)}" width="${p.previewSize[0]}" height="${p.previewSize[1]}">${nav}</div><div class="detail-copy"><p class="eyebrow">Ready to send · $5</p><h2 id="dialog-title">${escapeHTML(p.title)}</h2><p class="detail-text">A very good excuse to come over.<br>Drop the invite into the group chat. Add the where and when in your message. Let your friends take it from there.</p><div class="detail-specs">Group-chat ready. Your invitation arrives as a high-quality 3:4 PNG, designed to enter the group text as is.<br>No physical item or Canva account needed</div><a class="button dark" href="${p.url||ETSY}" target="_blank" rel="noopener">Explore on Etsy <span aria-hidden="true"><svg class="arrow-icon" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M4 16 16 4M4 4h12v12" stroke="currentColor" stroke-width="1.5"/></svg></span><span class="sr-only"> (opens in a new tab)</span></a><p class="detail-note">Opens the HOUSEPARTY shop. See Etsy for current availability, pricing and included files. This is a preview of the artwork.</p></div></div>`,!navigating);
 }
 function showBundle(id){
  const b=bundles.find(item=>item.id===id);if(!b)return;
@@ -93,7 +93,7 @@ document.addEventListener('click',event=>{
   else previewIds=products.filter(p=>!p.custom).map(p=>p.id);
   showProduct(product.dataset.product);return}
  const bundle=event.target.closest('[data-bundle]');if(bundle){showBundle(bundle.dataset.bundle);return}
- const bundleScrollTile=event.target.closest('[data-bundle-scroll]');if(bundleScrollTile){const target=document.querySelector('#featured-wildcard-bundle');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}
+ const bundleScrollTile=event.target.closest('[data-bundle-scroll]');if(bundleScrollTile){const target=document.querySelector('#featured-wildcard-bundle')||document.querySelector('#bundles');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});return}
  const customizeTile=event.target.closest('[data-customize-tile]');if(customizeTile){document.querySelector('#custom').scrollIntoView({behavior:'smooth',block:'start'});return}
  const occasionTile=event.target.closest('[data-shop-occasion]');if(occasionTile){occasionChoice=occasionTile.dataset.shopOccasion;family.value='All';search.value='';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit();return}
  const styleTile=event.target.closest('[data-shop-style]');if(styleTile){family.value=styleTile.dataset.shopStyle;occasionChoice='All';search.value='';clearSectionTabs();limit=initialGalleryLimit();syncShopTiles();renderProducts();goToInvitationEdit();return}
