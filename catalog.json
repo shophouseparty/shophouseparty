@@ -16,25 +16,15 @@
         330,
         440
       ],
-      "url": "https://www.etsy.com/listing/4629469799/birthday-party-invitation-ready-to-send"
-    },
-    {
-      "id": "BD02",
-      "occasion": "Birthday",
-      "section": "Birthdays",
-      "family": "Green Ransom Note",
-      "name": "Forest Birthday Collage",
-      "title": "Birthday at ours.",
-      "image": "assets/bd02.jpeg",
-      "dimensions": [
-        1080,
-        1920
+      "url": "https://www.etsy.com/listing/4629469799/birthday-party-invitation-ready-to-send",
+      "approvedCollection": "Disco Queen",
+      "approvedCustomerSha256": "ef680e0e2863deb75233bdca6b34f5b4ef665bcb33b90546f30cb52cc489c0f1",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629711405/birthday-party-invitation-birthday"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "BD03",
@@ -52,7 +42,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629833902/birthday-retro-invitation-aesthetic"
+      "url": "https://www.etsy.com/listing/4629833902/birthday-retro-invitation-aesthetic",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "20bbe5151e4651c3ac83aa4112c5535650dbff4734a341c9f427338a5cb2ed1b",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "BD04",
@@ -70,7 +68,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629837289/vintage-cake-birthday-invitation-retro"
+      "url": "https://www.etsy.com/listing/4629837289/vintage-cake-birthday-invitation-retro",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "a12a9d4f0478e7c1551ad640726862de801a4eb6f93e39a148c2b7455815c705",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "BD05",
@@ -88,7 +94,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629922065/birthday-party-invitation-birthday-at"
+      "url": "https://www.etsy.com/listing/4629922065/birthday-party-invitation-birthday-at",
+      "approvedCollection": "Pink Collage",
+      "approvedCustomerSha256": "9e58bc1a99c32b8c149c98df151357c09f1cd153a5b0c940622f0ac0b1254e0c",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "B01",
@@ -106,25 +120,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629719470/book-club-invitation-vintage-book"
-    },
-    {
-      "id": "DN01",
-      "occasion": "Dinner",
-      "section": "Dinner & Pizza",
-      "family": "House Classics",
-      "name": "Vintage Dinner Theatre",
-      "title": "Dinner at ours.",
-      "image": "assets/dn01.jpeg",
-      "dimensions": [
-        1080,
-        1920
+      "url": "https://www.etsy.com/listing/4629719470/book-club-invitation-vintage-book",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "df5178a2ca342e7bdb93a3ef3a7500c611e69adc0051d45eeb844c491eba79b1",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629723488/dinner-party-invitation-vintage-dinner"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "DN02",
@@ -142,7 +146,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629716747/dinner-party-invitation-text-invite"
+      "url": "https://www.etsy.com/listing/4629716747/dinner-party-invitation-text-invite",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "e54ab4269cb33e88a14b827000867e7ea6d4134357f9eb21af6417da85cf9b88",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "DN03",
@@ -160,7 +172,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629741099/dinner-party-invitation-retro-ready-to"
+      "url": "https://www.etsy.com/listing/4629741099/dinner-party-invitation-retro-ready-to",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "4c69a1997be9ccb6cb3c62ebba59a5e3b3a1704d029cc735c8f1d41357409b85",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "DN04",
@@ -178,7 +198,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629899426/holiday-dinner-party-invitation-vintage"
+      "url": "https://www.etsy.com/listing/4629899426/holiday-dinner-party-invitation-vintage",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "86f39395814106aa5719b8b59e5e3eef28593b222ce8e680ae42a8d93f4a9f5d",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "DN05",
@@ -196,25 +224,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629933724/dinner-party-invitation-dinner-at-ours"
-    },
-    {
-      "id": "D02",
-      "occasion": "Drinks",
-      "section": "Party Nights",
-      "family": "Sunglasses",
-      "name": "Cocktail Eyes Orange",
-      "title": "Drinks at ours.",
-      "image": "assets/d02.jpeg",
-      "dimensions": [
-        1080,
-        1920
+      "url": "https://www.etsy.com/listing/4629933724/dinner-party-invitation-dinner-at-ours",
+      "approvedCollection": "Pink Collage",
+      "approvedCustomerSha256": "09bdcd3e01fafc99264d144feb8fb6230fa49fd41c228bb23d655f82f69fbc2c",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629890690/cocktail-party-invitation-editorial"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "D03",
@@ -232,61 +250,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629891962/cocktail-party-invitation-editorial-text"
-    },
-    {
-      "id": "D04",
-      "occasion": "Drinks",
-      "section": "Party Nights",
-      "family": "House Classics",
-      "name": "Martini and Coupe",
-      "title": "Drinks at ours.",
-      "image": "assets/d04.jpeg",
-      "dimensions": [
+      "url": "https://www.etsy.com/listing/4629891962/cocktail-party-invitation-editorial-text",
+      "approvedCollection": "Disco Queen",
+      "approvedCustomerSha256": "e376d7c6f466d05955e73938aae156bad2404dbe1a01e20ab402c477db3d7a05",
+      "approvedCustomerDimensions": [
         1080,
-        1920
+        1440
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629849306/cocktail-party-invitation-martini-drinks"
-    },
-    {
-      "id": "D05",
-      "occasion": "Drinks",
-      "section": "Party Nights",
-      "family": "Oxblood Collage",
-      "name": "Oxblood Cocktail Collage",
-      "title": "Drinks at ours.",
-      "image": "assets/d05.jpeg",
-      "dimensions": [
-        1080,
-        1920
-      ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629853252/tarot-card-cocktail-invitation-ransom"
-    },
-    {
-      "id": "D06",
-      "occasion": "Drinks",
-      "section": "Party Nights",
-      "family": "Celestial",
-      "name": "Midnight Cocktail Collage",
-      "title": "Drinks at ours.",
-      "image": "assets/d06.jpeg",
-      "dimensions": [
-        1080,
-        1920
-      ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629910060/celestial-cocktail-party-invitation-moon"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "D07",
@@ -304,7 +276,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629916777/cocktail-party-invitation-drinks-at-ours"
+      "url": "https://www.etsy.com/listing/4629916777/cocktail-party-invitation-drinks-at-ours",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "7635bcb2fa50a636359fbfb747d43e1c9aae7ca97f2267103853dbb73548e766",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "D08",
@@ -322,7 +302,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629844169/happy-hour-invitation-pink-collage"
+      "url": "https://www.etsy.com/listing/4629844169/happy-hour-invitation-pink-collage",
+      "approvedCollection": "Pink Collage",
+      "approvedCustomerSha256": "a81a5c4a806d998c7803fd54df797f6507500ed9f9cd39ae0bcbd56401c88c86",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "D09",
@@ -340,7 +328,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629857046/margarita-party-invitation-retro-surreal"
+      "url": "https://www.etsy.com/listing/4629857046/margarita-party-invitation-retro-surreal",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "ccb6267e515caf0b76e4d15276c7355687769b8431c774a9a7cae2ad98e55579",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "D10",
@@ -358,43 +354,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629892587/cocktail-party-invitation-retro-surreal"
-    },
-    {
-      "id": "D11",
-      "occasion": "Drinks",
-      "section": "Party Nights",
-      "family": "Classic Vintage",
-      "name": "Vintage Cocktail Dancers",
-      "title": "Drinks at ours.",
-      "image": "assets/d11.jpeg",
-      "dimensions": [
+      "url": "https://www.etsy.com/listing/4629892587/cocktail-party-invitation-retro-surreal",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "37665ccb5d8fbf189f64627125a913655beaad050685c47ece86cacbe9b24355",
+      "approvedCustomerDimensions": [
         1080,
-        1920
+        1440
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629904646/jitterbug-cocktail-party-invitation-blue"
-    },
-    {
-      "id": "D12",
-      "occasion": "Drinks",
-      "section": "Party Nights",
-      "family": "Classic Vintage",
-      "name": "Vintage Disco Coupe",
-      "title": "Drinks at ours.",
-      "image": "assets/d12.jpeg",
-      "dimensions": [
-        1080,
-        1920
-      ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629887171/disco-cocktail-party-invitation-gold"
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "D13",
@@ -412,7 +380,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629898480/champagne-tower-party-invitation-retro"
+      "url": "https://www.etsy.com/listing/4629898480/champagne-tower-party-invitation-retro",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "76c8ef12c32a422974530a4e6506bbc569fc1a55a81a36c802f903692b3d351f",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G01",
@@ -430,7 +406,15 @@
         330,
         440
       ],
-      "url": "https://www.etsy.com/listing/4629512889/game-night-invitation-ready-to-send"
+      "url": "https://www.etsy.com/listing/4629512889/game-night-invitation-ready-to-send",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "2910e58104a9e4d3942778ce60d49170faaee3e685400c693afb3744cea91887",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G02",
@@ -448,7 +432,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629893290/poker-night-invitation-playing-card"
+      "url": "https://www.etsy.com/listing/4629893290/poker-night-invitation-playing-card",
+      "approvedCollection": "Disco Queen",
+      "approvedCustomerSha256": "32ed2bb17625e114d8beb4a8321e11b4db7eff2edb3f472803eed914b90503df",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G03",
@@ -466,25 +458,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629861954/ransom-note-game-night-invitation"
-    },
-    {
-      "id": "G04",
-      "occasion": "Games",
-      "section": "Nights In",
-      "family": "Oxblood Collage",
-      "name": "Oxblood Game Collage",
-      "title": "Games at ours.",
-      "image": "assets/g04.jpeg",
-      "dimensions": [
-        1080,
-        1920
+      "url": "https://www.etsy.com/listing/4629861954/ransom-note-game-night-invitation",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "62b0f6ba900d2e99ca9758e8f50b636654751deb728755613aa7296d8d587e14",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629911612/games-at-ours-ready-to-send-digital"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G05",
@@ -502,7 +484,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629863016/board-game-night-invitation-retro"
+      "url": "https://www.etsy.com/listing/4629863016/board-game-night-invitation-retro",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "6be1c066ed7c742d5052cd2cd6f286079f1752845d82803eb41ac831bee601af",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G06",
@@ -520,7 +510,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629894921/domino-game-night-invitation-retro"
+      "url": "https://www.etsy.com/listing/4629894921/domino-game-night-invitation-retro",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "cf749554bcbaa543b28ffffa137fcf50041f2a020abe91d86c67d09c0a11e825",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G07",
@@ -538,7 +536,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629900624/royal-flush-game-night-invitation"
+      "url": "https://www.etsy.com/listing/4629900624/royal-flush-game-night-invitation",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "cda9d14033dd6f1de7e6b3e4005ec45628943f54934e8be5189e0de09dccecf6",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G08",
@@ -556,43 +562,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629912556/disco-ball-game-night-invitation-gold"
-    },
-    {
-      "id": "M01",
-      "occasion": "Movies",
-      "section": "Nights In",
-      "family": "Sunglasses",
-      "name": "Popcorn Eyes",
-      "title": "Movies at ours.",
-      "image": "assets/m01.jpeg",
-      "dimensions": [
-        1080,
-        1920
+      "url": "https://www.etsy.com/listing/4629912556/disco-ball-game-night-invitation-gold",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "105346effc5635eebe7865a6ee23e32db0a26da249e4bba38420223d3a241b4c",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629894350/popcorn-movie-night-invitation-editorial"
-    },
-    {
-      "id": "M02",
-      "occasion": "Movies",
-      "section": "Nights In",
-      "family": "House Classics",
-      "name": "Vintage Velvet Cinema",
-      "title": "Movies at ours.",
-      "image": "assets/m02.jpeg",
-      "dimensions": [
-        1080,
-        1920
-      ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629853155/old-hollywood-movie-night-invitation"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "M03",
@@ -610,7 +588,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629917819/movie-night-invitation-movies-at-ours"
+      "url": "https://www.etsy.com/listing/4629917819/movie-night-invitation-movies-at-ours",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "3d6d0441caa0fef49ec7c060f656f0c3703348614b6829e6abb1fa65acf187e7",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "M04",
@@ -628,7 +614,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629916130/movie-night-invitation-movies-at-ours"
+      "url": "https://www.etsy.com/listing/4629916130/movie-night-invitation-movies-at-ours",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "be40e7e6017fa32bd09139382882108497b8dd0de5abf540eb363651ebdcc059",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "M05",
@@ -646,7 +640,15 @@
         330,
         440
       ],
-      "url": "https://www.etsy.com/listing/4629514645/movie-night-invitation-ready-to-send"
+      "url": "https://www.etsy.com/listing/4629514645/movie-night-invitation-ready-to-send",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "12be5477a4f92983ef6d511c0c44dd6d369ee8c92591d34c29bf8964b04b8cd1",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "M06",
@@ -664,7 +666,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629907452/film-projector-movie-night-invitation"
+      "url": "https://www.etsy.com/listing/4629907452/film-projector-movie-night-invitation",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "5f8ec1c434b143639ade28cfb7da93cc0a9e271525884baabc41d3c67b7f6744",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "M07",
@@ -682,7 +692,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629890797/retro-cinema-movie-night-invitation"
+      "url": "https://www.etsy.com/listing/4629890797/retro-cinema-movie-night-invitation",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "58436713a6850fdf7fd0f2ce9a658837bce12c7a16ea71d3425b8ad2de992479",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "M08",
@@ -700,7 +718,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629866172/movie-night-invitation-retro-text-invite"
+      "url": "https://www.etsy.com/listing/4629866172/movie-night-invitation-retro-text-invite",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "b71877029c9518dba0d57598f882b0f1ce6438fe9ba90dd79214fad2c49776c1",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "A01",
@@ -718,7 +744,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629754415/party-invitation-disco-ready-to-send"
+      "url": "https://www.etsy.com/listing/4629754415/party-invitation-disco-ready-to-send",
+      "approvedCollection": "Disco Queen",
+      "approvedCustomerSha256": "b697f42b2f49251edccdf14cc02442479d4737ca9983bc202ae5a534f1900da1",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "A02",
@@ -736,7 +770,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629526838/party-invitation-ready-to-send-digital"
+      "url": "https://www.etsy.com/listing/4629526838/party-invitation-ready-to-send-digital",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "a752eb583d052cc78eafc84cde366a24a1a758106f061082f038c6e9f6dcd6de",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "A03",
@@ -754,25 +796,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629829828/retro-dance-party-invitation-vinyl"
-    },
-    {
-      "id": "A04",
-      "occasion": "Party",
-      "section": "Party Nights",
-      "family": "Classic Vintage",
-      "name": "Vintage Disco Toast",
-      "title": "Party at ours.",
-      "image": "assets/a04.jpeg",
-      "dimensions": [
+      "url": "https://www.etsy.com/listing/4629829828/retro-dance-party-invitation-vinyl",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "a21349bbb8984d30e15e88d15c0ad838a8b1b5fd3d195d85f1e331ea61ed99bf",
+      "approvedCustomerDimensions": [
         1080,
-        1920
+        1440
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629756408/party-invitation-vintage-disco-ready-to"
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "A05",
@@ -790,7 +822,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629931660/house-party-invitation-party-at-ours"
+      "url": "https://www.etsy.com/listing/4629931660/house-party-invitation-party-at-ours",
+      "approvedCollection": "Pink Collage",
+      "approvedCustomerSha256": "038ee45d422a1615903fd0964793c091e06adf748cfe8176f758a43f7b410358",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "P01",
@@ -808,43 +848,15 @@
         330,
         440
       ],
-      "url": "https://www.etsy.com/listing/4629443267/pizza-party-invitation-ready-to-send"
-    },
-    {
-      "id": "P02",
-      "occasion": "Pizza",
-      "section": "Dinner & Pizza",
-      "family": "House Classics",
-      "name": "Giant Pizza Dancers",
-      "title": "Pizza at ours.",
-      "image": "assets/p02.jpeg",
-      "dimensions": [
+      "url": "https://www.etsy.com/listing/4629443267/pizza-party-invitation-ready-to-send",
+      "approvedCollection": "Disco Queen",
+      "approvedCustomerSha256": "c97f54af6572e4ad481897de87b84c4f6c74a01f647499adf8c2e0b2e0d25d06",
+      "approvedCustomerDimensions": [
         1080,
-        1920
+        1440
       ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629884739/holiday-pizza-party-invitation-vintage"
-    },
-    {
-      "id": "P03",
-      "occasion": "Pizza",
-      "section": "Dinner & Pizza",
-      "family": "Oxblood Collage",
-      "name": "Oxblood Pizza Collage",
-      "title": "Pizza at ours.",
-      "image": "assets/p03.jpeg",
-      "dimensions": [
-        1080,
-        1920
-      ],
-      "previewSize": [
-        326,
-        580
-      ],
-      "url": "https://www.etsy.com/listing/4629856991/ransom-note-pizza-party-invitation"
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "P04",
@@ -862,7 +874,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629916784/pizza-party-invitation-pizza-at-ours"
+      "url": "https://www.etsy.com/listing/4629916784/pizza-party-invitation-pizza-at-ours",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "75a334c4bf9fc3c42f13c85560e936b12f1ced002365e0436e4e78da389eb971",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "P05",
@@ -880,7 +900,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629918615/pizza-party-invitation-pizza-at-ours"
+      "url": "https://www.etsy.com/listing/4629918615/pizza-party-invitation-pizza-at-ours",
+      "approvedCollection": "Wildcard",
+      "approvedCustomerSha256": "61b3272927868c45169a2d01271e1e39690f6ea4463d5d32f70eff6be5f88829",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "P06",
@@ -898,7 +926,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629858317/retro-pizza-party-invitation-50s-dance"
+      "url": "https://www.etsy.com/listing/4629858317/retro-pizza-party-invitation-50s-dance",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "8e89aec4b3092299b106d40787bc1f6e618d7b04c09b6e14d3a0db3e324ee343",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "P07",
@@ -916,7 +952,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629906676/pizza-night-invitation-retro-italian"
+      "url": "https://www.etsy.com/listing/4629906676/pizza-night-invitation-retro-italian",
+      "approvedCollection": "Retro",
+      "approvedCustomerSha256": "5ff085b3c1f457befcc7517717cda9ca083042eb86a8ef137f516754e0230e50",
+      "approvedCustomerDimensions": [
+        1080,
+        1440
+      ],
+      "fulfillmentGate": "RETRO_SOURCE_QA_HOLD",
+      "stripeDirectEnabled": false
     },
     {
       "id": "P08",
@@ -934,7 +978,15 @@
         326,
         580
       ],
-      "url": "https://www.etsy.com/listing/4629870566/pizza-party-invitation-retro-blue"
+      "url": "https://www.etsy.com/listing/4629870566/pizza-party-invitation-retro-blue",
+      "approvedCollection": "Vintage",
+      "approvedCustomerSha256": "7a858a68c00b47a4d7916647a192a4ec244f83110561e587fcf2d2025f14564a",
+      "approvedCustomerDimensions": [
+        1086,
+        1448
+      ],
+      "fulfillmentGate": "SANDBOX_DELIVERY_QA_REQUIRED",
+      "stripeDirectEnabled": false
     },
     {
       "id": "G01-custom",
@@ -953,7 +1005,8 @@
         1150
       ],
       "url": "https://www.etsy.com/shop/ShopHouseparty",
-      "custom": true
+      "custom": true,
+      "customWorkflow": "MANUAL_INTAKE_NO_INSTANT_CHECKOUT"
     },
     {
       "id": "M01-custom",
@@ -972,7 +1025,8 @@
         1279
       ],
       "url": "https://www.etsy.com/shop/ShopHouseparty",
-      "custom": true
+      "custom": true,
+      "customWorkflow": "MANUAL_INTAKE_NO_INSTANT_CHECKOUT"
     },
     {
       "id": "D08-custom",
@@ -991,7 +1045,8 @@
         1279
       ],
       "url": "https://www.etsy.com/shop/ShopHouseparty",
-      "custom": true
+      "custom": true,
+      "customWorkflow": "MANUAL_INTAKE_NO_INSTANT_CHECKOUT"
     },
     {
       "id": "B01-custom",
@@ -1010,7 +1065,8 @@
         1279
       ],
       "url": "https://www.etsy.com/shop/ShopHouseparty",
-      "custom": true
+      "custom": true,
+      "customWorkflow": "MANUAL_INTAKE_NO_INSTANT_CHECKOUT"
     }
   ],
   "bundles": [
