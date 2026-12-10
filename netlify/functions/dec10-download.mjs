@@ -26,7 +26,7 @@ export default async(request,context)=>{
   if(file.subarray(0,8).toString('hex')!=='89504e470d0a1a0a'||file.readUInt32BE(16)!==item.width||file.readUInt32BE(20)!==item.height)return fail(503,'Customer artwork dimensions mismatch');
   return new Response(contents,{status:200,headers:{
    'Content-Type':'image/png','Content-Length':String(file.length),
-   'Content-Disposition':'attachment; filename="'+item.filename+'"',
+   'Content-Disposition':(new URL(request.url).searchParams.get('preview')==='1'?'inline':'attachment')+'; filename="'+item.filename+'"',
    'Cache-Control':'private,no-store,max-age=0','X-Robots-Tag':'noindex,nofollow',
    'X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer'
   }});
