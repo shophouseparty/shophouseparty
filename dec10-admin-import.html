@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>December 10 Private Artwork Staging | HOUSEPARTY</title>
+<style>
+:root{--paper:#F7F1E8;--ink:#222721;--green:#213E31;--line:#CEC7BB;--white:#FFF9F0}
+*{box-sizing:border-box}body{font:15px/1.55 Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);margin:0}
+main{max-width:930px;margin:auto;padding:30px 24px 75px}
+header{font-size:12px;letter-spacing:.14em;font-weight:700;border-bottom:1px solid var(--line);padding-bottom:20px}
+h1{font:400 clamp(39px,7vw,66px)/1.04 Georgia,serif;letter-spacing:-.048em;margin:50px 0 20px}
+h2{font:400 25px Georgia,serif;margin:12px 0 15px}
+p{margin:10px 0 20px}.eyebrow{text-transform:uppercase;letter-spacing:.13em;font-size:11px;font-weight:700}
+.panel{padding:24px;margin-top:25px;border:1px solid var(--line);background:var(--white)}
+button{background:var(--green);color:var(--white);padding:15px 23px;border:0;min-height:55px;font:600 15px Arial;cursor:pointer;margin-top:15px}
+button:disabled{opacity:.55;cursor:wait}
+input[type=file]{display:block;margin-top:13px;max-width:100%}
+#status{font-weight:700;min-height:24px;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;font-size:12px}td,th{padding:9px 5px;text-align:left;border-bottom:1px solid var(--line)}td:nth-child(4){overflow-wrap:anywhere}
+th{font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+.review-note{font-size:13px;opacity:.86;line-height:1.6}
+@media(max-width:600px){.panel{padding:16px}main{padding:18px 14px 45px}td,th{padding:7px 3px}}
+</style></head><body><main>
+<header>HOUSEPARTY · WEBSITE STUDIO · PRIVATE OWNER QA</header>
+<p class="eyebrow">December 10, 2026 · Definitive creative handoff</p>
+<h1>The right files.<br><em>The right people.</em></h1>
+<p>This tool validates and privately stages the <strong>43 exact founder-approved buyer PNGs</strong> from one final handoff ZIP. It does not publish artwork, change products, modify the live website or enable payments.</p>
+<section class="panel"><h2>Stage the definitive 43</h2>
+<p class="review-note">Select the original ZIP exactly as delivered by Creative Studio. The ZIP is unpacked <strong>locally in your browser</strong>; only SHA-verified PNG bytes are transmitted individually to private Netlify staging. No imagery enters the public website or GitHub.</p>
+<input type="file" id="archive" accept=".zip,application/zip" aria-label="Select the final 43-artwork handoff ZIP">
+<button type="button" id="import">Verify &amp; stage approved artwork</button>
+<p id="status" aria-live="polite" role="status">Checking private staging storage…</p>
+<progress id="progress" max="43" value="0" style="width:100%"></progress>
+<p><button type="button" id="verify-all">Read back &amp; verify all 43 staged PNGs</button></p>
+<p id="audit-status" aria-live="polite" role="status">Ready for a private SHA-256 read-back audit.</p>
+<p class="review-note">This can run as one batch. Keep this tab open until all 43 rows have completed. Existing exact files are never overwritten. Failures are reported per SKU and can be retried.</p></section>
+<section class="panel"><h2>Approval is not checkout permission.</h2>
+<p>38 approved files map to existing catalog SKUs; 5 are approved but unmapped. Retro's 11 PNGs remain on independent source-fidelity QA hold. Those 16 items cannot become Stripe-saleable from this staging action.</p>
+<p><strong>The previously tested A01 customer PNG is preserved.</strong> A01's new approved brush-lettering replacement is staged under a separate immutable key for a new sandbox verification.</p></section>
+<section class="panel"><h2>File-by-file staging report</h2><table><thead><tr><th>Collection</th><th>Artwork</th><th>Approval gate</th><th>Staging</th></tr></thead><tbody id="results"></tbody></table></section>
+</main>
+<script src="/vendor/fflate.js"></script><script>
+'use strict';
+const endpoint='/.netlify/functions/dec10-asset-intake';
+let manifest=null, entries=[],statuses=new Map();
+const els={archive:document.getElementById('archive'),button:document.getElementById('import'),status:document.getElementById('status'),progress:document.getElementById('progress'),tbody:document.getElementById('results'),verifyButton:document.getElementById('verify-all'),auditStatus:document.getElementById('audit-status')};
+const updateStatus=msg=>{els.status.textContent=msg};
+function render(){
+ els.tbody.replaceChildren();
+ for(const entry of entries){
+  const tr=document.createElement('tr');
+  for(const value of [entry.collection,entry.assetCode,entry.state,statuses.get(entry.assetCode)||'Not staged']){
+   const td=document.createElement('td');td.textContent=value;tr.append(td);
+  }
+  els.tbody.append(tr);
+ }
+}
+function hex(buffer){return Array.from(new Uint8Array(buffer)).map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function digest(bytes){return hex(await crypto.subtle.digest('SHA-256',bytes))}
+async function load(){
+ const res=await fetch('/dec10-approved.json',{cache:'no-store'});
+ if(!res.ok)throw Error('The authoritative review manifest could not be loaded');
+ manifest=await res.json();entries=manifest.entries;
+ if(entries.length!==43)throw Error('Manifest contains unexpected number of approved files');
+ const state=await fetch(endpoint,{credentials:'same-origin',cache:'no-store'});
+ if(!state.ok)throw Error('Private Netlify owner authentication required before staging');
+ const data=await state.json();
+ for(const item of data.assets||[])statuses.set(item.assetCode,item.staged?'Uploaded (recheck on import)':'Not staged');
+ render();updateStatus((data.staged||0)+' / 43 files currently present in private staging.');
+ if(data.staged===43){void auditAll()}
+ else els.auditStatus.textContent='The private store lists '+(data.staged||0)+'/43 files. Choose the final ZIP and import if that count is incomplete.';
+}
+async function auditAll(){
+ if(!entries.length)return;
+ els.verifyButton.disabled=true;
+ let passed=0,missed=0;
+ els.auditStatus.textContent='Reading private PNGs back and verifying SHA-256 (0 / 43)…';
+ // Small batches avoid flooding Netlify and keep the owner review responsive.
+ for(let i=0;i<entries.length;i+=4){
+  const group=entries.slice(i,i+4);
+  await Promise.all(group.map(async entry=>{
+   try{
+    const r=await fetch(endpoint+'?asset='+encodeURIComponent(entry.assetCode),{credentials:'same-origin',cache:'no-store'});
+    const data=await r.json();
+    if(!r.ok||!data.verified||data.sha256!==entry.sha256){
+     missed++;
+     statuses.set(entry.assetCode,data.staged?'FAILED integrity or access':'Missing in private staging');
+    }else{
+     passed++;
+     statuses.set(entry.assetCode,'PASS · private SHA-256 read-back');
+    }
+   }catch(err){
+    missed++;
+    statuses.set(entry.assetCode,'Read-back unavailable');
+   }
+  }));
+  els.auditStatus.textContent='Private SHA-256 read-back: '+passed+' / 43 verified; '+missed+' not confirmed.';
+  render();
+ }
+ const complete=passed===43;
+ els.auditStatus.textContent=complete?'PASS · 43 / 43 exact approved PNGs confirmed in private Netlify storage. A01/D03 sandbox testing may begin.':'HOLD · '+passed+' / 43 read-back PASS, '+missed+' missing or unverified. No checkout should be enabled for missing assets.';
+ // The per-file read-back is authoritative; don't display an earlier upload-attempt counter.
+ els.progress.value=passed;
+ updateStatus(complete?'43 / 43 approved PNGs securely staged and checksum-verified. No further upload needed.':passed+' / 43 approved PNGs currently verified in storage; '+missed+' require attention.');
+ els.button.textContent=complete?'All 43 approved files verified':'Verify & stage approved artwork';
+ els.button.disabled=complete;
+ els.verifyButton.disabled=false;
+ return complete;
+}
+els.verifyButton.addEventListener('click',auditAll);
+els.button.addEventListener('click',async()=>{
+ const file=els.archive.files?.[0];
+ if(!file){updateStatus('Choose the final December 10 handoff ZIP first.');return}
+ if(file.name!=='HOUSEPARTY_WEBSITE_STUDIO_SINGLE_FINAL_HANDOFF_43_APPROVED_2026-12-10.zip'){updateStatus('Choose the exact definitive December 10 Creative Studio ZIP.');return}
+ if(!manifest){updateStatus('Manifest not ready; reload this page.');return}
+ els.button.disabled=true;els.progress.value=0;let verified=0,failed=[];
+ try{
+  updateStatus('Reading the ZIP locally and matching all 43 approved source files…');
+  const outer=fflate.unzipSync(new Uint8Array(await file.arrayBuffer()));
+  const group=new Map();
+  for(const entry of entries){if(!group.has(entry.sourceZip))group.set(entry.sourceZip,[]);group.get(entry.sourceZip).push(entry)}
+  for(const [zipname,parts] of group){
+   const innerRaw=outer['APPROVED_ARTWORK_ZIPS/'+zipname];
+   if(!innerRaw){failed.push('Missing nested ZIP '+zipname);continue}
+   const inner=fflate.unzipSync(innerRaw);
+   for(const entry of parts){
+    try{
+     const bytes=inner[entry.sourcePath];
+     if(!bytes)throw Error('Missing exact PNG in source archive');
+     if(bytes.length!==entry.size)throw Error('Byte count differs from approved file');
+     const sha=await digest(bytes);
+     if(sha!==entry.sha256)throw Error('SHA-256 mismatch: refused');
+     updateStatus('Staging '+(verified+1)+' / 43: '+entry.assetCode);
+     const res=await fetch(endpoint+'?asset='+encodeURIComponent(entry.assetCode),{method:'POST',headers:{'Content-Type':'image/png'},body:bytes,credentials:'same-origin',cache:'no-store'});
+     const payload=await res.json();
+     if(!res.ok||!payload.verified)throw Error(payload.error||'Private upload failed');
+     statuses.set(entry.assetCode,'Verified SHA-256 • staged');
+     verified++;
+    }catch(err){statuses.set(entry.assetCode,'FAILED: '+err.message);failed.push(entry.assetCode+': '+err.message)}
+    els.progress.value=verified+failed.length;render();
+   }
+  }
+  updateStatus('Upload attempt finished. Checking current private storage against all 43 approved checksums…');
+  if(failed.length)console.warn('Upload-attempt exceptions; read-back audit determines final storage readiness',failed);
+  await auditAll();
+ }catch(err){updateStatus('Import halted: '+err.message)}
+ finally{els.button.disabled=false}
+});
+load().catch(err=>{updateStatus(err.message);els.button.disabled=true});
+</script></body></html>

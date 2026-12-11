@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>December 10 Stripe Checkout QA | HOUSEPARTY</title>
+<style>:root{--cream:#F7F1E8;--paper:#FFF9F0;--green:#213E31;--ink:#222721}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font:15px/1.55 Arial,sans-serif;color:var(--ink)}
+main{max-width:890px;margin:0 auto;padding:24px 22px 75px}
+header{border-bottom:1px solid #d6cdbc;letter-spacing:.14em;font-weight:700;padding-bottom:23px;font-size:12px}
+h1{font:400 clamp(36px,6vw,60px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:52px 0 25px}
+p{max-width:660px}a{color:var(--green)}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:30px 0}
+article{padding:28px;background:var(--paper);border:1px solid #d6cdbc}
+h2{font:400 32px Georgia,serif;margin:14px 0}
+small{opacity:.8}
+button{display:block;width:100%;background:var(--green);color:#fff;border:0;font:600 15px Arial,sans-serif;min-height:58px;padding:15px;cursor:pointer;margin:20px 0 0}
+button:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:13px;min-height:2.5em}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}</style></head>
+<body><main><header>HOUSEPARTY · WEBSITE STUDIO · PRIVATE STRIPE SANDBOX</header>
+<h1>Two invitations.<br><em>One secure test.</em></h1>
+<p>Review-only Stripe Checkout for <strong>the newly approved December 10 customer files</strong>. Buttons remain disabled until the exact approved file is present in isolated, SHA-verified Netlify staging.</p>
+<p><strong>No live charges.</strong> Nothing here replaces the previously tested A01 download or removes Etsy products from the live storefront.</p>
+<p><a href="/dec10-admin-import.html">Step 1: Import the definitive 43-file Creative Studio ZIP securely</a> · <a href="/#shop">Review the proposed catalog</a></p>
+<div class="cards">
+<article><small>DISCO QUEEN · 1080 × 1440</small><h2>Party at Ours</h2><p>A01 corrected brush lettering. This is a separate replacement test; the original pilot stays intact.</p><p><strong>$5 sandbox</strong></p><button type="button" id="a01" data-sku="A01" disabled>Checking file integrity…</button><p class="status" id="a01-status" role="status">Pending private storage check.</p></article>
+<article><small>DISCO QUEEN · 1080 × 1440</small><h2>Drinks at Ours</h2><p>D03 Lime v003, exact founder-approved 3:4 PNG, separate product and price entitlement.</p><p><strong>$5 sandbox</strong></p><button type="button" id="d03" data-sku="D03" disabled>Checking file integrity…</button><p class="status" id="d03-status" role="status">Pending private storage check.</p></article>
+</div>
+<p><small>Every remaining SKU remains in QA/approval hold. The source-verified 43 approved PNGs do not automatically authorize 43 Stripe purchases. No finished-order email is sent from this pilot.</small></p>
+</main>
+<script>
+const tests=[{sku:'A01',button:document.querySelector('#a01'),status:document.querySelector('#a01-status')},{sku:'D03',button:document.querySelector('#d03'),status:document.querySelector('#d03-status')}];
+async function check(entry){
+ try{
+  const r=await fetch('/.netlify/functions/dec10-asset-intake?asset='+encodeURIComponent(entry.sku),{credentials:'same-origin',cache:'no-store'});
+  const data=await r.json();
+  if(!r.ok||!data.verified){entry.status.textContent='Waiting for exact approved PNG in private staging. Import before testing.';entry.button.textContent='Checkout unavailable until SHA verified';return}
+  entry.button.disabled=false;entry.button.textContent='Test Get the invite — $5';
+  entry.status.textContent='Exact founder-approved PNG SHA-256 verified in staging. No real charge.';
+ }catch(err){entry.status.textContent='Private staging cannot be verified. Owner authentication is required.';entry.button.textContent='Unavailable'}
+}
+for(const item of tests){
+ item.button.addEventListener('click',async()=>{
+  item.button.disabled=true;item.status.textContent='Preparing secure Stripe sandbox Checkout…';
+  try{
+   const r=await fetch('/.netlify/functions/dec10-checkout',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({sku:item.sku})});
+   const data=await r.json();
+   if(!r.ok||!data.url||!data.url.startsWith('https://checkout.stripe.com/'))throw Error(data.error||'Sandbox checkout is unavailable');
+   window.location.assign(data.url);
+  }catch(err){item.status.textContent=err.message||'Could not start test payment';item.button.disabled=false}
+ });
+ check(item);
+}
+</script></body></html>

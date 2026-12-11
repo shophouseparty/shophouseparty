@@ -7,7 +7,7 @@ redirects = []
   [functions."*"]
 
 [build]
-command = "mkdir -p public && cp -R index.html styles.css app.js catalog.json robots.txt favicon.svg assets public/"
+command = "mkdir -p public/vendor && cp node_modules/fflate/umd/index.js public/vendor/fflate.js && cp -R index.html stripe-a01-pilot.html stripe-a01-result.html dec10-result.html a01-admin-upload.html email-a01-preview.html dec10-admin-import.html dec10-test-checkout.html dec10-approved.json styles.css app.js catalog.json robots.txt favicon.svg assets public/"
 publish = "public"
 publishOrigin = "config"
 
